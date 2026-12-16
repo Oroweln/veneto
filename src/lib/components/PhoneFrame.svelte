@@ -20,7 +20,7 @@
 		background-size: 200% 100%;
 		box-shadow:
 			var(--shadow-dark),
-			inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+			inset 0 0 0 1px rgba(var(--white-rgb), 0.3);
 	}
 	.screen {
 		position: relative;

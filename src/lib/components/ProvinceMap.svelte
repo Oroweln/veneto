@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { PROVINCE_SHAPES, TOWNS, type Town } from '$lib/data/veneto-geo';
-	import { PROVINCES, type ProvinceCode } from '$lib/data/provinces';
+	import { PROVINCE_SHAPES, TOWNS, type Town } from '#lib/data/veneto-geo.js';
+	import { PROVINCES, type ProvinceCode } from '#lib/data/provinces.js';
 
 	let {
 		code,
@@ -78,10 +78,10 @@
 >
 	<defs>
 		<linearGradient id="{uid}-metal" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#fff1e0" />
-			<stop offset="0.35" stop-color="#e8cdb0" />
-			<stop offset="0.6" stop-color="#f2dcc3" />
-			<stop offset="1" stop-color="#b08c6c" />
+			<stop offset="0" style="stop-color: var(--cream-light)" />
+			<stop offset="0.35" style="stop-color: var(--sand-2)" />
+			<stop offset="0.6" style="stop-color: var(--sand)" />
+			<stop offset="1" style="stop-color: var(--bronze)" />
 		</linearGradient>
 	</defs>
 
@@ -128,21 +128,21 @@
 		overflow: visible;
 	}
 	.neighbour {
-		fill: rgba(245, 230, 211, 0.05);
-		stroke: rgba(245, 230, 211, 0.16);
+		fill: rgba(var(--cream-rgb), 0.05);
+		stroke: rgba(var(--cream-rgb), 0.16);
 	}
 	.tone-outline .neighbour {
 		fill: none;
-		stroke: rgba(36, 26, 23, 0.1);
+		stroke: rgba(var(--text-rgb), 0.1);
 	}
 	.shape {
-		stroke: rgba(255, 246, 234, 0.9);
+		stroke: rgba(var(--highlight-rgb), 0.9);
 		stroke-linejoin: round;
-		filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
+		filter: drop-shadow(0 14px 22px rgba(var(--black-rgb), 0.35));
 	}
 	.tone-outline .shape {
 		fill: rgba(var(--glow-rgb), 0.05);
-		stroke: rgba(36, 26, 23, 0.5);
+		stroke: rgba(var(--text-rgb), 0.5);
 		filter: none;
 	}
 	.dot {
@@ -165,15 +165,19 @@
 		stroke: var(--vermilion);
 		transform-box: fill-box;
 		transform-origin: center;
-		animation: pulse 2.4s ease-out infinite;
+		/* Static ring under reduced motion; the pulse is opt-in */
+		opacity: 0.5;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: pulse 2.4s ease-out infinite;
+		}
 	}
 	@keyframes pulse {
 		from {
-			transform: scale(0.8);
+			scale: 0.8;
 			opacity: 0.9;
 		}
 		to {
-			transform: scale(2.4);
+			scale: 2.4;
 			opacity: 0;
 		}
 	}
@@ -182,7 +186,7 @@
 		font-weight: 700;
 		fill: var(--ink);
 		paint-order: stroke;
-		stroke: rgba(255, 246, 234, 0.85);
+		stroke: rgba(var(--highlight-rgb), 0.85);
 		stroke-linejoin: round;
 	}
 	.label.capital {

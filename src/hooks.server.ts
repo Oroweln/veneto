@@ -1,32 +1,27 @@
-import { redirect, type Handle } from '@sveltejs/kit';
-import { DEFAULT_LANG, isLang, langFromPath, type Lang } from '$lib/i18n';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { sequence } from '@sveltejs/kit/hooks';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
 
-function detectLang(cookie: string | undefined, acceptLanguage: string | null): Lang {
-	if (isLang(cookie)) return cookie;
-	if (acceptLanguage?.toLowerCase().startsWith('it')) return 'it';
-	return DEFAULT_LANG;
-}
-
-export const handle: Handle = async function handle({ event, resolve }) {
+// English used to live under /en/…; it's the base locale at / now. Old links and indexed
+// pages get a permanent redirect to the same page without the prefix.
+const handleOldEnglishUrls: Handle = ({ event, resolve }) => {
 	const { pathname, search } = event.url;
-	const fromPath = langFromPath(pathname);
-
-	// Every page lives under a language prefix. Unprefixed URLs (/, /territories…) are sent
-	// to the visitor's language: saved choice first, then the browser, then English.
-	if (!fromPath) {
-		const lang = detectLang(event.cookies.get('lang'), event.request.headers.get('accept-language'));
-		redirect(307, `/${lang}${pathname === '/' ? '' : pathname}${search}`);
+	if (pathname === '/en' || pathname.startsWith('/en/')) {
+		redirect(301, (pathname.slice(3) || '/') + search);
 	}
+	return resolve(event);
+};
 
-	const lang = fromPath;
-	event.locals.lang = lang;
-	if (event.cookies.get('lang') !== lang) {
-		event.cookies.set('lang', lang, { path: '/', maxAge: 60 * 60 * 24 * 365, httpOnly: false, sameSite: 'lax' });
-	}
+const handleParaglide: Handle = ({ event, resolve }) =>
+	paraglideMiddleware(event.request, ({ locale }) =>
+		resolve(event, {
+			transformPageChunk: ({ html }) => html.replace('%paraglide.lang%', locale)
+		})
+	);
 
-	const response = await resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%lang%', lang)
-	});
+const handleSecurityHeaders: Handle = async function handle({ event, resolve }) {
+	const response = await resolve(event);
 
 	// HTTP Strict Transport Security
 	// Tells browsers to always use HTTPS for 1 year, including subdomains
@@ -47,29 +42,13 @@ export const handle: Handle = async function handle({ event, resolve }) {
 	// Permissions-Policy — restricts browser features not needed by this site
 	response.headers.set(
 		'Permissions-Policy',
-		'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()'
+		'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
 	);
 
-	// Content-Security-Policy
-	// - default-src 'self': only load resources from the same origin by default
-	// - script-src 'self' 'unsafe-inline': SvelteKit requires inline scripts for hydration
-	// - style-src 'self' 'unsafe-inline' fonts.googleapis.com: inline styles + Google Fonts CSS
-	// - font-src 'self' fonts.gstatic.com: Google Fonts binary files (site fonts are self-hosted)
-	// - img-src 'self' data:: allow same-origin images and inline data URIs
-	// - connect-src 'self': API calls only to same origin
-	// - frame-ancestors 'self': consistent with X-Frame-Options SAMEORIGIN
-	response.headers.set(
-		'Content-Security-Policy',
-		[
-			"default-src 'self'",
-			"script-src 'self' 'unsafe-inline'",
-			"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-			"font-src 'self' https://fonts.gstatic.com",
-			"img-src 'self' data:",
-			"connect-src 'self'",
-			"frame-ancestors 'self'"
-		].join('; ')
-	);
+	// Content-Security-Policy is NOT set here — SvelteKit generates it (with a nonce for
+	// its inline hydration script) from the `csp` option in vite.config.ts.
 
 	return response;
 };
+
+export const handle: Handle = sequence(handleOldEnglishUrls, handleParaglide, handleSecurityHeaders);

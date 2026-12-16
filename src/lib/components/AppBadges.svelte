@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
+	import { m } from '#lib/paraglide/messages.js';
 
-	const i18n = useI18n();
 </script>
 
-<div class="badges" role="group" aria-label={i18n.t('common.appSoon')}>
+<div class="badges" role="group" aria-label={m.common_appSoon()}>
 	{#each ['App Store', 'Google Play'] as store (store)}
 		<span class="store">
 			<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -14,7 +13,7 @@
 					<path fill="currentColor" d="M4 3.3v17.4c0 .4.4.6.7.4l10-8.7c.3-.2.3-.6 0-.8l-10-8.7c-.3-.2-.7 0-.7.4Zm12.3 6.9 2.9-1.7c.6-.3.6-1.2 0-1.5L6.5 0.7l9.8 9.5Zm0 3.6-9.8 9.5 12.7-6.3c.6-.3.6-1.2 0-1.5l-2.9-1.7Z" />
 				{/if}
 			</svg>
-			<span class="txt"><small>{i18n.t('common.appSoon')}</small>{store}</span>
+			<span class="txt"><small>{m.common_appSoon()}</small>{store}</span>
 		</span>
 	{/each}
 </div>
@@ -29,11 +28,11 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 9px;
-		height: 44px;
+		min-height: 44px;
 		padding: 0 14px 0 12px;
 		border-radius: 12px;
 		border: 1px solid var(--line-on-ink);
-		background: rgba(0, 0, 0, 0.25);
+		background: rgba(var(--black-rgb), 0.25);
 		color: var(--cream);
 		opacity: 0.85;
 	}

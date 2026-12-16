@@ -1,21 +1,31 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { LANGS, localizePath, stripLang, useI18n } from '$lib/i18n';
+	import { m } from '#lib/paraglide/messages.js';
+	import { locales, getLocale, localizeHref, deLocalizeHref, type Locale } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
 
-	const i18n = useI18n();
-	// Same page, other language: /en/territories/treviso ↔ /it/territories/treviso
-	const rest = $derived(stripLang(page.url.pathname) + page.url.search);
+	const current = getLocale();
+
+	// The same page in another language: strip the current prefix, add the target one.
+	// /territories/treviso ↔ /it/territories/treviso
+	const hrefFor = (locale: Locale) =>
+		localizeHref(deLocalizeHref(page.url.pathname + page.url.search + page.url.hash), { locale });
 </script>
 
-<nav class="lang" aria-label={i18n.t('common.language')}>
-	{#each LANGS as code (code)}
+<!--
+	Plain links, not buttons: they work without JS and crawlers can follow every language.
+	data-sveltekit-reload forces a full page load, so every m.*() text renders in the new
+	language (a client-side navigation would keep the already-rendered text).
+-->
+<nav class="lang" aria-label={m.common_language()}>
+	{#each locales as code (code)}
 		<a
-			href={localizePath(rest, code)}
+			href={hrefFor(code)}
 			data-sveltekit-reload
 			hreflang={code}
 			lang={code}
-			aria-current={i18n.lang === code ? 'true' : undefined}
-			title={i18n.t(`common.languageNames.${code}`)}
+			aria-current={current === code ? 'true' : undefined}
+			title={msg(`common.languageNames.${code}`)}
 		>
 			{code.toUpperCase()}
 		</a>
@@ -33,7 +43,7 @@
 		display: grid;
 		place-items: center;
 		min-width: 40px;
-		height: 32px;
+		min-height: 32px;
 		padding: 0 10px;
 		border-radius: 999px;
 		font-size: 0.78rem;

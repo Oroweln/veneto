@@ -1,4 +1,4 @@
-import type { IconName } from '$lib/components/icons';
+import type { IconName } from '#lib/components/icons.js';
 
 /** Names and intros live in the translation files: content.industries.{id}. */
 export type Industry = {

@@ -33,7 +33,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
-		padding: clamp(20px, 3vw, 32px);
+		padding: clamp(1.25rem, 0.868rem + 1.698vw, 2rem);
 		border-radius: 26px;
 		background-color: var(--ink-2);
 		color: var(--cream);

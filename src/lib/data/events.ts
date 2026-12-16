@@ -1,4 +1,4 @@
-import type { IconName } from '$lib/components/icons';
+import type { IconName } from '#lib/components/icons.js';
 
 /** Event filters, in display order. Labels live in i18n (eventsPage.filters.{id}). */
 export const EVENT_FILTERS = [

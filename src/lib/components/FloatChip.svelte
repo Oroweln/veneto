@@ -37,8 +37,11 @@
 		font-weight: 700;
 		line-height: 1.2;
 		white-space: nowrap;
-		box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.6);
-		animation: float 6s ease-in-out infinite;
+		box-shadow: 0 18px 36px -16px rgba(var(--black-rgb), 0.6);
+		/* Still under reduced motion; the gentle float is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: float 6s ease-in-out infinite;
+		}
 	}
 	.chip :global(strong) {
 		font-weight: 800;
@@ -61,23 +64,18 @@
 	@keyframes float {
 		0%,
 		100% {
-			transform: translateY(0);
+			translate: 0 0;
 		}
 		50% {
-			transform: translateY(-10px);
+			translate: 0 -10px;
 		}
 	}
 	:global(.is-offscreen) .chip {
 		animation-play-state: paused;
 	}
-	@media (max-width: 640px) {
+	@media (max-width: 40em) {
 		.hide-phone {
 			display: none;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.chip {
-			animation: none;
 		}
 	}
 </style>

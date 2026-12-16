@@ -1,14 +1,15 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import type { Company } from '$lib/data/companies';
-	import { INDUSTRY_BY_ID } from '$lib/data/industries';
-	import { PROVINCE_BY_CODE } from '$lib/data/provinces';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
+	import type { Company } from '#lib/data/companies.js';
+	import { INDUSTRY_BY_ID } from '#lib/data/industries.js';
+	import { PROVINCE_BY_CODE } from '#lib/data/provinces.js';
 	import Icon from './Icon.svelte';
 	import ProvinceMap from './ProvinceMap.svelte';
 
 	let { company }: { company: Company } = $props();
 
-	const i18n = useI18n();
 	const industry = $derived(INDUSTRY_BY_ID[company.industry]);
 	const province = $derived(PROVINCE_BY_CODE[company.province]);
 </script>
@@ -26,8 +27,8 @@
 		</div>
 		<span class="disc disc--sm cover__disc"><Icon name={industry.icon} size={16} /></span>
 		<span class="cover__tags">
-			{#if company.premium}<span class="badge badge--copper">{i18n.t('common.premium')}</span>{/if}
-			<span class="badge badge--demo">{i18n.t('common.sample')}</span>
+			{#if company.premium}<span class="badge badge--copper">{m.common_premium()}</span>{/if}
+			<span class="badge badge--demo">{m.common_sample()}</span>
 		</span>
 	</div>
 
@@ -35,26 +36,26 @@
 		<span class="logo" aria-hidden="true">{company.initials}</span>
 		<h3 class="name">{company.name}</h3>
 		<p class="place">{company.town} · {province.name}</p>
-		<p class="industry"><span class="mini-disc"><Icon name={industry.icon} size={12} /></span>{i18n.t(`content.industries.${industry.id}.name`)}</p>
-		<p class="desc">{i18n.t(`content.companies.${company.slug}.description`)}</p>
+		<p class="industry"><span class="mini-disc"><Icon name={industry.icon} size={12} /></span>{msg(`content.industries.${industry.id}.name`)}</p>
+		<p class="desc">{msg(`content.companies.${company.slug}.description`)}</p>
 
 		<div class="looking">
-			<span class="looking__label">{i18n.t('company.lookingFor')}</span>
+			<span class="looking__label">{m.company_lookingFor()}</span>
 			<ul class="pill-row">
 				{#each company.lookingFor as need (need)}
-					<li class="need">{i18n.t(`content.needs.${need}`)}</li>
+					<li class="need">{msg(`content.needs.${need}`)}</li>
 				{/each}
 			</ul>
 		</div>
 
 		<div class="foot">
 			{#if company.verified}
-				<span class="trust"><Icon name="shield" size={15} />{i18n.t('company.verified')}</span>
+				<span class="trust"><Icon name="shield" size={15} />{m.company_verified()}</span>
 			{:else}
-				<span class="trust trust--muted">{i18n.t('company.since', { year: company.founded })}</span>
+				<span class="trust trust--muted">{m.company_since({ year: company.founded })}</span>
 			{/if}
-			<a class="view" href={i18n.path(`/business/${company.slug}`)}>
-				{i18n.t('company.view')}
+			<a class="view" href={localizeHref(`/business/${company.slug}`)}>
+				{m.company_view()}
 				<span class="sr-only">: {company.name}</span>
 				<span class="arrow-circle"><Icon name="arrow" size={16} /></span>
 			</a>
@@ -67,23 +68,23 @@
 		display: flex;
 		flex-direction: column;
 		border-radius: var(--radius-card);
-		background: #fffaf3;
+		background: var(--window-bg);
 		border: 1px solid var(--line);
 		overflow: hidden;
 		box-shadow: var(--shadow-light);
 	}
 	.cover {
 		position: relative;
-		height: 150px;
+		min-height: 150px;
 		background-color: var(--surface);
 		background-image:
-			linear-gradient(rgba(36, 26, 23, 0.05) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(36, 26, 23, 0.05) 1px, transparent 1px);
+			linear-gradient(rgba(var(--text-rgb), 0.05) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(var(--text-rgb), 0.05) 1px, transparent 1px);
 		background-size: 24px 24px;
 		border-bottom: 1px solid var(--line);
 	}
 	.premium .cover {
-		height: 170px;
+		min-height: 170px;
 		background-color: var(--ink-2);
 		border-bottom: 0;
 	}
@@ -138,14 +139,15 @@
 	.logo {
 		display: grid;
 		place-items: center;
-		width: 64px;
-		height: 64px;
-		margin-top: -32px;
+		/* rem, so the tile grows with the initials inside it */
+		width: 4rem;
+		height: 4rem;
+		margin-top: -2rem;
 		margin-bottom: 6px;
 		border-radius: 16px;
 		background: var(--cream);
-		border: 3px solid #fffaf3;
-		box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.45);
+		border: 3px solid var(--window-bg);
+		box-shadow: 0 10px 20px -10px rgba(var(--black-rgb), 0.45);
 		font-family: var(--font-display);
 		font-weight: 800;
 		font-size: 1.3rem;

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { stripLang, useI18n } from '$lib/i18n';
-	import { COMPANY, ECOSYSTEM_MENU, LEGAL, MAIN_NAV, PLATFORM_KEY, PLATFORM_MENU, RESOURCES } from '$lib/data/nav';
-	import logoMark from '$lib/assets/logo-mark.svg';
-	import logoWordmark from '$lib/assets/logo-wordmark.svg';
+	import { m } from '#lib/paraglide/messages.js';
+	import { deLocalizeHref, localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
+	import { COMPANY, ECOSYSTEM_MENU, LEGAL, MAIN_NAV, PLATFORM_KEY, PLATFORM_MENU, RESOURCES } from '#lib/data/nav.js';
+	import logoMark from '#lib/assets/logo-mark.svg';
+	import logoWordmark from '#lib/assets/logo-wordmark.svg';
 	import Icon from './Icon.svelte';
 	import LangSwitch from './LangSwitch.svelte';
-
-	const i18n = useI18n();
 
 	let progress = $state(0);
 	let scrolled = $state(false);
@@ -34,7 +34,7 @@
 	function onKey(e: KeyboardEvent) {
 		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
 			e.preventDefault();
-			goto(i18n.path('/search'));
+			goto(localizeHref('/search'));
 		}
 		if (e.key === 'Escape' && openMenu) {
 			menuItems[openMenu]?.querySelector('button')?.focus();
@@ -52,92 +52,92 @@
 		onScroll();
 	});
 
-	const current = $derived(stripLang(page.url.pathname));
+	const current = $derived(deLocalizeHref(page.url.pathname));
 	const isActive = (href: string) => current === href || current.startsWith(href + '/');
 	// Drawer extras: everything not already in the main list.
 	const drawerGroups = [
 		{ key: 'resources', items: RESOURCES },
-		{ key: 'company', items: COMPANY.filter((item) => !MAIN_NAV.some((m) => m.href === item.href)) }
+		{ key: 'company', items: COMPANY.filter((item) => !MAIN_NAV.some((menu) => menu.href === item.href)) }
 	];
-	const menuActive = (m: (typeof DROPDOWNS)[number]) =>
-		(m.overview !== null && isActive(m.overview)) || m.items.some((item) => isActive(item.href));
+	const menuActive = (menu: (typeof DROPDOWNS)[number]) =>
+		(menu.overview !== null && isActive(menu.overview)) || menu.items.some((item) => isActive(item.href));
 </script>
 
 <svelte:window onscroll={onScroll} onkeydown={onKey} onpointerdown={onPointerDown} />
 
 <header class="nav on-ink" class:scrolled>
 	<div class="container top">
-		<a class="brand" href={i18n.path('/')} aria-label={i18n.t('nav.homeLabel')}>
+		<a class="brand" href={localizeHref('/')} aria-label={m.nav_homeLabel()}>
 			<img class="mark" src={logoMark} alt="" width="88" height="88" />
 			<span class="brand__text">
 				<img class="wordmark" src={logoWordmark} alt="" width="360" height="31" />
-				<span class="tagline">{i18n.t('brand.tagline')}</span>
+				<span class="tagline">{m.brand_tagline()}</span>
 			</span>
 		</a>
 
 		<div class="actions">
 			<span class="lang-wrap"><LangSwitch /></span>
-			<a class="search-pill" href={i18n.path('/search')} aria-label={i18n.t('nav.search')}>
+			<a class="search-pill" href={localizeHref('/search')} aria-label={m.nav_search()}>
 				<Icon name="search" size={17} />
-				<span class="search-pill__text">{i18n.t('sections.search.name')}</span>
-				<kbd>{i18n.t('nav.shortcut')}</kbd>
+				<span class="search-pill__text">{m.sections_search_name()}</span>
+				<kbd>{m.nav_shortcut()}</kbd>
 			</a>
-			<a class="login" href={i18n.path('/login')}>{i18n.t('nav.login')}</a>
-			<a class="btn btn--primary btn--sm join" href={i18n.path('/register')}>
-				<span class="join__long">{i18n.t('nav.joinNetwork')}</span>
-				<span class="join__short">{i18n.t('nav.join')}</span>
+			<a class="login" href={localizeHref('/login')}>{m.nav_login()}</a>
+			<a class="btn btn--primary btn--sm join" href={localizeHref('/register')}>
+				<span class="join__long">{m.nav_joinNetwork()}</span>
+				<span class="join__short">{m.nav_join()}</span>
 			</a>
 			<button class="menu-pill" type="button" aria-haspopup="dialog" onclick={() => dialog?.showModal()}>
 				<Icon name="menu" size={18} />
-				<span>{i18n.t('nav.menu')}</span>
+				<span>{m.nav_menu()}</span>
 			</button>
 		</div>
 	</div>
 
-	<nav class="main" aria-label={i18n.t('nav.main')}>
+	<nav class="main" aria-label={m.nav_main()}>
 		<ul class="container main__list">
-			{#each DROPDOWNS as m (m.key)}
+			{#each DROPDOWNS as menu (menu.key)}
 				<li
 					class="has-menu"
-					bind:this={menuItems[m.key]}
-					onmouseenter={() => (openMenu = m.key)}
+					bind:this={menuItems[menu.key]}
+					onmouseenter={() => (openMenu = menu.key)}
 					onmouseleave={() => (openMenu = null)}
 					onfocusout={(e) => {
-						if (!menuItems[m.key]?.contains(e.relatedTarget as Node) && openMenu === m.key) openMenu = null;
+						if (!menuItems[menu.key]?.contains(e.relatedTarget as Node) && openMenu === menu.key) openMenu = null;
 					}}
 				>
 					<button
 						type="button"
 						class="main__link"
-						class:active={menuActive(m)}
-						aria-expanded={openMenu === m.key}
-						aria-controls="{m.key}-menu"
-						onclick={() => (openMenu = openMenu === m.key ? null : m.key)}
+						class:active={menuActive(menu)}
+						aria-expanded={openMenu === menu.key}
+						aria-controls="{menu.key}-menu"
+						onclick={() => (openMenu = openMenu === menu.key ? null : menu.key)}
 					>
-						{i18n.t(`nav.items.${m.key}`)}
-						<span class="chev" class:open={openMenu === m.key}><Icon name="chevronDown" size={20} stroke={2} /></span>
+						{msg(`nav.items.${menu.key}`)}
+						<span class="chev" class:open={openMenu === menu.key}><Icon name="chevronDown" size={20} stroke={2} /></span>
 					</button>
-					<div id="{m.key}-menu" class="panel panel--{m.key}" class:open={openMenu === m.key}>
+					<div id="{menu.key}-menu" class="panel panel--{menu.key}" class:open={openMenu === menu.key}>
 						<div class="panel__inner">
 							<p class="panel__intro">
-								<span class="eyebrow">{i18n.t(`nav.${m.key}Menu`)}</span>
-								<span class="panel__lede">{i18n.t(`nav.${m.key}Intro`)}</span>
+								<span class="eyebrow">{msg(`nav.${menu.key}Menu`)}</span>
+								<span class="panel__lede">{msg(`nav.${menu.key}Intro`)}</span>
 							</p>
 							<ul class="panel__grid">
-								{#each m.items as tool (tool.key)}
+								{#each menu.items as tool (tool.key)}
 									<li>
-										<a class="tool disc-host" href={i18n.path(tool.href)} aria-current={isActive(tool.href) ? 'page' : undefined}>
+										<a class="tool disc-host" href={localizeHref(tool.href)} aria-current={isActive(tool.href) ? 'page' : undefined}>
 											<span class="disc disc--sm"><Icon name={tool.icon ?? 'star'} size={16} /></span>
 											<span>
-												<span class="tool__name">{i18n.t(`nav.items.${tool.key}`)}</span>
-												<span class="tool__text">{i18n.t(`sections.${tool.key}.short`)}</span>
+												<span class="tool__name">{msg(`nav.items.${tool.key}`)}</span>
+												<span class="tool__text">{msg(`sections.${tool.key}.short`)}</span>
 											</span>
 										</a>
 									</li>
 								{/each}
 							</ul>
-							{#if m.overview}
-								<a class="panel__all" href={i18n.path(m.overview)}>{i18n.t(`nav.${m.key}Overview`)} <span aria-hidden="true">→</span></a>
+							{#if menu.overview}
+								<a class="panel__all" href={localizeHref(menu.overview)}>{msg(`nav.${menu.key}Overview`)} <span aria-hidden="true">→</span></a>
 							{/if}
 						</div>
 					</div>
@@ -145,8 +145,8 @@
 			{/each}
 			{#each MAIN_NAV.filter((item) => item.key !== PLATFORM_KEY) as item (item.key)}
 				<li>
-					<a class="main__link" class:active={isActive(item.href)} href={i18n.path(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-						{i18n.t(`nav.items.${item.key}`)}
+					<a class="main__link" class:active={isActive(item.href)} href={localizeHref(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+						{msg(`nav.items.${item.key}`)}
 					</a>
 				</li>
 			{/each}
@@ -155,57 +155,57 @@
 	<span class="progress" style="transform: scaleX({progress})" aria-hidden="true"></span>
 </header>
 
-<dialog class="drawer on-ink" bind:this={dialog} aria-label={i18n.t('nav.menu')} onclick={(e) => e.target === dialog && dialog?.close()}>
+<dialog class="drawer on-ink" bind:this={dialog} aria-label={m.nav_menu()} onclick={(e) => e.target === dialog && dialog?.close()}>
 	<div class="drawer__panel">
 		<div class="drawer__head">
-			<a class="drawer__brand" href={i18n.path('/')} aria-label={i18n.t('nav.homeLabel')}>
+			<a class="drawer__brand" href={localizeHref('/')} aria-label={m.nav_homeLabel()}>
 				<img src={logoMark} alt="" width="48" height="48" />
 				<img src={logoWordmark} alt="" width="190" height="16" />
 			</a>
-			<button class="close" type="button" onclick={() => dialog?.close()} aria-label={i18n.t('nav.close')}>
+			<button class="close" type="button" onclick={() => dialog?.close()} aria-label={m.nav_close()}>
 				<Icon name="close" size={22} />
 			</button>
 		</div>
 		<div class="drawer__tools">
 			<LangSwitch />
-			<a class="drawer__search" href={i18n.path('/search')}><Icon name="search" size={16} />{i18n.t('sections.search.name')}</a>
+			<a class="drawer__search" href={localizeHref('/search')}><Icon name="search" size={16} />{m.sections_search_name()}</a>
 		</div>
-		<nav class="drawer__nav" aria-label={i18n.t('nav.main')}>
-			<p class="eyebrow">{i18n.t('nav.groups.explore')}</p>
+		<nav class="drawer__nav" aria-label={m.nav_main()}>
+			<p class="eyebrow">{m.nav_groups_explore()}</p>
 			<ul class="drawer__main">
 				<li>
-					<a href={i18n.path('/')} aria-current={current === '/' ? 'page' : undefined}>{i18n.t('nav.home')}</a>
+					<a href={localizeHref('/')} aria-current={current === '/' ? 'page' : undefined}>{m.nav_home()}</a>
 				</li>
 				{#each [...ECOSYSTEM_MENU, ...MAIN_NAV.filter((item) => item.key !== PLATFORM_KEY)] as item (item.key)}
 					<li>
-						<a href={i18n.path(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-							{i18n.t(`nav.items.${item.key}`)}
-							{#if !item.live}<span class="soon">{i18n.t('common.soon')}</span>{/if}
+						<a href={localizeHref(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+							{msg(`nav.items.${item.key}`)}
+							{#if !item.live}<span class="soon">{m.common_soon()}</span>{/if}
 						</a>
 					</li>
 				{/each}
 			</ul>
 			<div class="drawer__platform">
-				<p class="eyebrow">{i18n.t('nav.items.platform')}</p>
+				<p class="eyebrow">{m.nav_items_platform()}</p>
 				<ul>
 					{#each PLATFORM_MENU as tool (tool.key)}
 						<li>
-							<a class="drawer__tool" href={i18n.path(tool.href)}>
+							<a class="drawer__tool" href={localizeHref(tool.href)}>
 								<span class="disc disc--sm"><Icon name={tool.icon ?? 'star'} size={15} /></span>
-								{i18n.t(`nav.items.${tool.key}`)}
+								{msg(`nav.items.${tool.key}`)}
 							</a>
 						</li>
 					{/each}
 				</ul>
-				<a class="panel__all" href={i18n.path('/platform')}>{i18n.t('nav.platformOverview')} <span aria-hidden="true">→</span></a>
+				<a class="panel__all" href={localizeHref('/platform')}>{m.nav_platformOverview()} <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="drawer__groups">
 				{#each drawerGroups as g (g.key)}
 					<div>
-						<p class="eyebrow">{i18n.t(`nav.groups.${g.key}`)}</p>
+						<p class="eyebrow">{msg(`nav.groups.${g.key}`)}</p>
 						<ul>
 							{#each g.items as item (item.href)}
-								<li><a href={i18n.path(item.href)}>{i18n.t(`sections.${item.key}.name`)}</a></li>
+								<li><a href={localizeHref(item.href)}>{msg(`sections.${item.key}.name`)}</a></li>
 							{/each}
 						</ul>
 					</div>
@@ -213,10 +213,10 @@
 			</div>
 		</nav>
 		<div class="drawer__foot">
-			<a class="btn btn--primary btn--big" href={i18n.path('/register')}>{i18n.t('nav.joinNetwork')} <span class="arrow">→</span></a>
-			<a class="btn btn--ghost" href={i18n.path('/login')}>{i18n.t('nav.login')}</a>
+			<a class="btn btn--primary btn--big" href={localizeHref('/register')}>{m.nav_joinNetwork()} <span class="arrow">→</span></a>
+			<a class="btn btn--ghost" href={localizeHref('/login')}>{m.nav_login()}</a>
 			<p class="drawer__legal">
-				{#each LEGAL as item (item.href)}<a href={i18n.path(item.href)}>{i18n.t(`sections.${item.key}.name`)}</a>{/each}
+				{#each LEGAL as item (item.href)}<a href={localizeHref(item.href)}>{msg(`sections.${item.key}.name`)}</a>{/each}
 			</p>
 		</div>
 	</div>
@@ -227,11 +227,11 @@
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: rgba(36, 26, 23, 0.97);
+		background: rgba(var(--text-rgb), 0.97);
 		backdrop-filter: blur(14px);
 		-webkit-backdrop-filter: blur(14px);
 		color: var(--cream);
-		border-bottom: 1px solid rgba(245, 230, 211, 0.08);
+		border-bottom: 1px solid rgba(var(--cream-rgb), 0.08);
 		text-transform: uppercase;
 	}
 	.nav button {
@@ -244,11 +244,15 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		height: 104px;
-		transition: height 0.4s var(--ease);
+		/* min-height, not height: the row grows if visitors scale up text */
+		min-height: 104px;
+		/* Under reduced motion the header switches size instantly; the shrink is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			transition: min-height 0.4s var(--ease);
+		}
 	}
 	.scrolled .top {
-		height: 68px;
+		min-height: 68px;
 	}
 	.brand {
 		display: flex;
@@ -265,10 +269,12 @@
 	.mark,
 	.wordmark,
 	.tagline {
-		transition:
-			width 0.4s var(--ease),
-			height 0.4s var(--ease),
-			font-size 0.4s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				width 0.4s var(--ease),
+				height 0.4s var(--ease),
+				font-size 0.4s var(--ease);
+		}
 	}
 	.mark {
 		flex: none;
@@ -308,7 +314,8 @@
 	}
 	.lang-wrap :global(.lang a) {
 		min-width: 34px;
-		height: 28px;
+		height: auto;
+		min-height: 28px;
 		font-size: 0.72rem;
 	}
 	.search-pill,
@@ -316,11 +323,11 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
-		height: 40px;
+		min-height: 40px;
 		padding: 0 14px;
 		border-radius: 999px;
 		border: 1px solid var(--line-on-ink);
-		background: rgba(245, 230, 211, 0.05);
+		background: rgba(var(--cream-rgb), 0.05);
 		color: var(--cream);
 		font-size: 0.85rem;
 		font-weight: 700;
@@ -340,7 +347,7 @@
 		font-weight: 700;
 		padding: 2px 7px;
 		border-radius: 6px;
-		background: rgba(245, 230, 211, 0.1);
+		background: rgba(var(--cream-rgb), 0.1);
 		color: var(--text-on-ink-muted);
 	}
 	.login {
@@ -365,7 +372,7 @@
 
 	/* Second row: main navigation */
 	.main {
-		border-top: 1px solid rgba(245, 230, 211, 0.07);
+		border-top: 1px solid rgba(var(--cream-rgb), 0.07);
 	}
 	.main__list {
 		display: flex;
@@ -386,7 +393,7 @@
 		gap: 4px;
 		min-height: 52px;
 		padding: 0 4px;
-		font-size: 23px;
+		font-size: 1.438rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 		color: var(--text-on-ink-muted);
@@ -403,8 +410,11 @@
 		height: 3px;
 		border-radius: 3px 3px 0 0;
 		background: var(--vermilion);
-		transform: scaleX(0);
-		transition: transform 0.3s var(--ease);
+		scale: 0 1;
+		/* Under reduced motion the underline simply appears; the grow is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			transition: scale 0.3s var(--ease);
+		}
 	}
 	.main__link:hover,
 	.main__link.active,
@@ -413,14 +423,16 @@
 	}
 	.main__link.active::after,
 	.main__link:hover::after {
-		transform: scaleX(1);
+		scale: none;
 	}
 	.chev {
 		display: inline-grid;
-		transition: transform 0.3s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			transition: rotate 0.3s var(--ease);
+		}
 	}
 	.chev.open {
-		transform: rotate(180deg);
+		rotate: 180deg;
 	}
 
 	/* Platform dropdown */
@@ -432,19 +444,29 @@
 		padding-top: 10px;
 		visibility: hidden;
 		opacity: 0;
-		transform: translate(-50%, -6px);
+		translate: -50% 0;
+		/* Under reduced motion the panel only fades; the small drop is opt-in */
 		transition:
 			opacity 0.25s var(--ease),
-			transform 0.25s var(--ease),
 			visibility 0s 0.25s;
+		@media (prefers-reduced-motion: no-preference) {
+			translate: -50% -6px;
+			transition:
+				opacity 0.25s var(--ease),
+				translate 0.25s var(--ease),
+				visibility 0s 0.25s;
+		}
 	}
 	.panel.open {
 		visibility: visible;
 		opacity: 1;
-		transform: translateX(-50%);
-		transition:
-			opacity 0.25s var(--ease),
-			transform 0.25s var(--ease);
+		translate: -50% 0;
+		transition: opacity 0.25s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				opacity 0.25s var(--ease),
+				translate 0.25s var(--ease);
+		}
 	}
 	.panel__inner {
 		position: relative;
@@ -495,7 +517,7 @@
 	}
 	.tool:hover,
 	.tool[aria-current='page'] {
-		background: rgba(245, 230, 211, 0.06);
+		background: rgba(var(--cream-rgb), 0.06);
 	}
 	.tool__name {
 		display: block;
@@ -530,15 +552,15 @@
 	}
 
 	/* Below desktop width the main row moves into the drawer */
-	@media (max-width: 1180px) {
+	@media (max-width: 73.75em) {
 		.main {
 			display: none;
 		}
 		.top {
-			height: 84px;
+			min-height: 84px;
 		}
 		.scrolled .top {
-			height: 68px;
+			min-height: 68px;
 		}
 		.mark {
 			width: 64px;
@@ -555,7 +577,7 @@
 			width: 200px;
 		}
 	}
-	@media (max-width: 1020px) {
+	@media (max-width: 63.75em) {
 		.search-pill__text,
 		kbd,
 		.tagline {
@@ -567,7 +589,7 @@
 			justify-content: center;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 47.5em) {
 		.lang-wrap,
 		.login {
 			display: none;
@@ -579,12 +601,12 @@
 			display: inline;
 		}
 	}
-	@media (max-width: 560px) {
+	@media (max-width: 35em) {
 		.top {
-			height: 72px;
+			min-height: 72px;
 		}
 		.scrolled .top {
-			height: 62px;
+			min-height: 62px;
 		}
 		.brand {
 			gap: 10px;
@@ -615,7 +637,7 @@
 			gap: 6px;
 		}
 	}
-	@media (max-width: 380px) {
+	@media (max-width: 23.75em) {
 		.search-pill {
 			display: none;
 		}
@@ -636,15 +658,24 @@
 		text-transform: uppercase;
 	}
 	.drawer::backdrop {
-		background: rgba(10, 6, 4, 0.6);
+		background: rgba(var(--night-rgb), 0.6);
 		backdrop-filter: blur(4px);
 	}
+	/* Under reduced motion the drawer only fades in; the slide is opt-in */
 	.drawer[open] {
-		animation: slide-in 0.45s var(--ease);
+		animation: fade-in 0.45s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			animation: slide-in 0.45s var(--ease);
+		}
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
 	}
 	@keyframes slide-in {
 		from {
-			transform: translateX(40px);
+			translate: 40px 0;
 			opacity: 0;
 		}
 	}
@@ -653,7 +684,7 @@
 		flex-direction: column;
 		gap: 28px;
 		min-height: 100%;
-		padding: 20px clamp(20px, 5vw, 40px) 32px;
+		padding: 20px clamp(1.25rem, 0.227rem + 4.545vw, 2.5rem) 32px;
 		background:
 			radial-gradient(70% 40% at 100% 0%, rgba(var(--glow-rgb), 0.18), transparent 70%),
 			var(--ink);
@@ -682,7 +713,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
-		height: 40px;
+		min-height: 40px;
 		padding: 0 16px;
 		border-radius: 999px;
 		border: 1px solid var(--line-on-ink);
@@ -800,7 +831,7 @@
 	.drawer__tool:hover {
 		color: var(--apricot);
 	}
-	@media (max-width: 420px) {
+	@media (max-width: 26.25em) {
 		.drawer__platform ul {
 			grid-template-columns: 1fr;
 		}

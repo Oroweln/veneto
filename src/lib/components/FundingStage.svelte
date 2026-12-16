@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import { createDemo } from '$lib/actions/demo.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { msg } from '#lib/i18n.js';
+	import { createDemo } from '#lib/actions/demo.svelte.js';
 	import Icon from './Icon.svelte';
 
 	/**
@@ -15,7 +16,6 @@
 
 	let { interactive = false, touched = $bindable(false) }: { interactive?: boolean; touched?: boolean } = $props();
 
-	const i18n = useI18n();
 	const demo = createDemo(() => CALLS.length);
 	$effect(() => {
 		touched = demo.touched;
@@ -29,17 +29,17 @@
 
 <div class="stage grid-texture ink-scope" class:interactive aria-hidden={interactive ? undefined : 'true'} {...interactive ? demo.hold : {}}>
 	<div class="head">
-		<span class="eyebrow">{i18n.t('home.funding.stage.title')}</span>
-		<span class="badge badge--demo">{i18n.t('common.sample')}</span>
+		<span class="eyebrow">{m.home_funding_stage_title()}</span>
+		<span class="badge badge--demo">{m.common_sample()}</span>
 	</div>
 
 	<div class="gauge-row">
 		<svg class="gauge" viewBox="0 0 140 140">
 			<defs>
 				<linearGradient id="{uid}-copper" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" stop-color="#ecdcbb" />
-					<stop offset="0.5" stop-color="#c4a477" />
-					<stop offset="1" stop-color="#9c7f55" />
+					<stop offset="0" style="stop-color: var(--gold-light)" />
+					<stop offset="0.5" style="stop-color: var(--gold)" />
+					<stop offset="1" style="stop-color: var(--gold-dark)" />
 				</linearGradient>
 			</defs>
 			<circle class="track" cx="70" cy="70" r={R} />
@@ -55,9 +55,9 @@
 		</svg>
 		{#key call.key}
 			<div class="gauge-text" aria-live={interactive ? 'polite' : undefined}>
-				<span class="upto">{i18n.t('home.funding.stage.upTo')}</span>
+				<span class="upto">{m.home_funding_stage_upTo()}</span>
 				<span class="amount metal-text">{call.amount}</span>
-				<span class="share">{interactive ? i18n.t('common.try.costShare', { n: call.share }) : i18n.t('home.funding.stage.share')}</span>
+				<span class="share">{interactive ? m.common_try_costShare({ n: call.share }) : m.home_funding_stage_share()}</span>
 			</div>
 		{/key}
 	</div>
@@ -67,17 +67,17 @@
 			<li class="call" class:on={interactive && i === demo.index}>
 				{#if interactive}
 					<button class="call__hit" type="button" aria-pressed={i === demo.index} onclick={() => (demo.index = i)}>
-						<span class="sr-only">{i18n.t(`home.funding.stage.calls.${call.key}.name`)}</span>
+						<span class="sr-only">{msg(`home.funding.stage.calls.${call.key}.name`)}</span>
 					</button>
 				{/if}
-				<span class="scope">{i18n.t(`home.funding.stage.scopes.${call.scope}`)}</span>
-				<span class="name">{i18n.t(`home.funding.stage.calls.${call.key}.name`)}</span>
+				<span class="scope">{msg(`home.funding.stage.scopes.${call.scope}`)}</span>
+				<span class="name">{msg(`home.funding.stage.calls.${call.key}.name`)}</span>
 				<span class="meta">
 					<Icon name="calendar" size={13} />
-					{i18n.t(`home.funding.stage.calls.${call.key}.deadline`)}
+					{msg(`home.funding.stage.calls.${call.key}.deadline`)}
 				</span>
 				{#if call.locked}
-					<span class="lock"><Icon name="lock" size={13} />{i18n.t('home.funding.stage.members')}</span>
+					<span class="lock"><Icon name="lock" size={13} />{m.home_funding_stage_members()}</span>
 				{/if}
 			</li>
 		{/each}
@@ -89,7 +89,7 @@
 		position: relative;
 		display: grid;
 		gap: 18px;
-		padding: clamp(20px, 3vw, 30px);
+		padding: clamp(1.25rem, 0.898rem + 1.563vw, 1.875rem);
 		border-radius: 26px;
 		background-color: var(--ink-2);
 		color: var(--cream);
@@ -130,7 +130,7 @@
 	}
 	.track {
 		fill: none;
-		stroke: rgba(245, 230, 211, 0.12);
+		stroke: rgba(var(--cream-rgb), 0.12);
 		stroke-width: 12;
 	}
 	.fill {
@@ -152,7 +152,7 @@
 	.amount {
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: clamp(2.2rem, 4vw, 3rem);
+		font-size: clamp(2.2rem, 1.857rem + 1.524vw, 3rem);
 		line-height: 1;
 	}
 	.share {
@@ -171,16 +171,22 @@
 		gap: 2px 12px;
 		padding: 12px 14px;
 		border-radius: 14px;
-		background: rgba(245, 230, 211, 0.05);
+		background: rgba(var(--cream-rgb), 0.05);
 		border: 1px solid var(--line-on-ink);
 	}
-	/* Interactive: whole call is the hit area, the gauge animates between calls */
+	/* Interactive: whole call is the hit area, the gauge animates between calls.
+	   Under reduced motion the picked call is marked by colour only; the nudge is opt-in. */
 	.call {
 		position: relative;
 		transition:
 			background 0.3s,
-			border-color 0.3s,
-			transform 0.3s var(--ease);
+			border-color 0.3s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				background 0.3s,
+				border-color 0.3s,
+				translate 0.3s var(--ease);
+		}
 	}
 	.call__hit {
 		position: absolute;
@@ -197,23 +203,39 @@
 	}
 	.interactive .call:hover {
 		border-color: rgba(var(--glow-2-rgb), 0.6);
-		transform: translateX(4px);
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 4px 0;
+		}
 	}
 	.interactive .call.on {
-		background: rgba(245, 230, 211, 0.12);
+		background: rgba(var(--cream-rgb), 0.12);
 		border-color: var(--apricot);
-		transform: translateX(6px);
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 6px 0;
+		}
 	}
+	/* Under reduced motion the gauge jumps to the new value; the swing is opt-in */
 	.interactive .fill {
-		transition: stroke-dasharray 0.8s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			transition: stroke-dasharray 0.8s var(--ease);
+		}
 	}
+	/* Under reduced motion the new figures only fade in; the rise is opt-in */
 	.interactive .gauge-text {
-		animation: gauge-in 0.5s var(--ease);
+		animation: gauge-fade 0.5s var(--ease);
+		@media (prefers-reduced-motion: no-preference) {
+			animation: gauge-in 0.5s var(--ease);
+		}
+	}
+	@keyframes gauge-fade {
+		from {
+			opacity: 0;
+		}
 	}
 	@keyframes gauge-in {
 		from {
 			opacity: 0;
-			transform: translateY(8px);
+			translate: 0 8px;
 		}
 	}
 	.scope {

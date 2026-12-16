@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onscreen, reveal } from '$lib/actions/reveal';
+	import { onscreen, reveal } from '#lib/actions/reveal.js';
 
 	let {
 		lines,
@@ -38,7 +38,7 @@
 		overflow: hidden;
 		background-color: var(--ink);
 		color: var(--cream);
-		padding-block: clamp(72px, 10vw, 136px);
+		padding-block: clamp(4.5rem, 3.06rem + 6.4vw, 8.5rem);
 		isolation: isolate;
 	}
 	.glow {
@@ -66,11 +66,11 @@
 		gap: 36px;
 	}
 	.title {
-		font-size: clamp(3.4rem, 10.5vw, 9.6rem);
+		font-size: clamp(3.61rem, 1.844rem + 7.862vw, 9.03rem);
 		line-height: 0.86;
 	}
 	.size-lg .title {
-		font-size: clamp(2.6rem, 6.6vw, 5.9rem);
+		font-size: clamp(2.6rem, 1.49rem + 4.933vw, 5.9rem);
 		line-height: 0.9;
 	}
 	.line {
@@ -102,7 +102,7 @@
 	.align-right .support {
 		justify-self: start;
 	}
-	@media (max-width: 860px) {
+	@media (max-width: 53.75em) {
 		.support {
 			justify-self: start;
 		}

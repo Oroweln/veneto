@@ -1,9 +1,11 @@
-import { prefersReducedMotion } from './reveal';
+import { prefersReducedMotion } from 'svelte/motion';
 
 /**
  * Selection for an interactive illustration that demos itself: until the visitor picks
- * something, it steps through the items on a timer (paused while hovered, off with
- * reduced motion). Setting `index` counts as the visitor's choice and stops the demo.
+ * something, it steps through the items on a timer (paused while hovered or focused, off
+ * with reduced motion). Setting `index` counts as the visitor's choice and stops the demo
+ * for good. prefersReducedMotion is reactive, so the demo stops (or resumes) if the visitor
+ * changes the setting while the page is open.
  */
 export function createDemo(length: () => number, { start = 0, ms = 2800 } = {}) {
 	let index = $state(start);
@@ -11,7 +13,7 @@ export function createDemo(length: () => number, { start = 0, ms = 2800 } = {}) 
 	let held = $state(false);
 
 	$effect(() => {
-		if (touched || held || prefersReducedMotion()) return;
+		if (touched || held || prefersReducedMotion.current) return;
 		const id = setInterval(() => (index = (index + 1) % length()), ms);
 		return () => clearInterval(id);
 	});

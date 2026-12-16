@@ -1,4 +1,4 @@
-import type { IconName } from '$lib/components/icons';
+import type { IconName } from '#lib/components/icons.js';
 
 type Category = { id: string; icon: IconName };
 

@@ -1,4 +1,4 @@
-import type { IconName } from '$lib/components/icons';
+import type { IconName } from '#lib/components/icons.js';
 
 /** Destination areas across Veneto. Names live in i18n (territories.areas.items.{id}); the first province is the link target. */
 export const AREAS: { id: string; icon: IconName; provinces: string[] }[] = [

@@ -1,16 +1,97 @@
-/* Veneto.app — design tokens and shared building blocks */
+/* Veneto.app — design tokens and shared building blocks. Imported once in src/routes/+layout.svelte. */
 
-@import '@fontsource/bodoni-moda/700.css';
-@import '@fontsource/bodoni-moda/800.css';
-@import '@fontsource/barlow-condensed/latin-800-italic.css';
-@import '@fontsource/barlow-condensed/latin-ext-800-italic.css';
-@import '@fontsource-variable/manrope/wght.css';
+/* ---------- Self-hosted fonts ----------
+   Bodoni Moda 700 + 800 (headlines), Barlow Condensed 800 italic (billboard lines) and
+   Manrope variable (text), latin + latin-ext subsets. The .woff2 files come from the
+   @fontsource packages' files/ folders, copied into static/fonts/.
+
+   Keep font files in static/ and reference them as /fonts/…. Fonts imported from src/ or
+   a package (e.g. @fontsource CSS) go through Vite, which inlines files under 4 KB as
+   data: URLs, and the CSP's font-src 'self' blocks those.
+   src/app.html preloads the Manrope and Bodoni 800 latin files: update it when fonts change. */
+
+@font-face {
+	font-family: 'Bodoni Moda';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('/fonts/bodoni-moda-latin-ext-700-normal.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Bodoni Moda';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('/fonts/bodoni-moda-latin-700-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Bodoni Moda';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 800;
+	src: url('/fonts/bodoni-moda-latin-ext-800-normal.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Bodoni Moda';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 800;
+	src: url('/fonts/bodoni-moda-latin-800-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Barlow Condensed';
+	font-style: italic;
+	font-display: swap;
+	font-weight: 800;
+	src: url('/fonts/barlow-condensed-latin-ext-800-italic.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Barlow Condensed';
+	font-style: italic;
+	font-display: swap;
+	font-weight: 800;
+	src: url('/fonts/barlow-condensed-latin-800-italic.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Manrope Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 200 800;
+	src: url('/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Manrope Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 200 800;
+	src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Colours (light-only) ----------
+   The brand palette is designed for light surfaces with dark burgundy bands, so the site
+   doesn't follow the system dark theme: color-scheme: light here and in src/app.html.
+   Components use only these tokens, never raw colour values. For a colour with
+   transparency, use rgba(var(--…-rgb), alpha). */
 
 :root {
+	color-scheme: light;
+
 	/* Brand palette */
 	--burgundy: #5b1731; /* brand accent */
 	--gold: #c4a477; /* brand accent on dark */
 	--cream: #f5e6d3; /* text on dark, light surfaces */
+	--cream-rgb: 245, 230, 211;
+	--text-rgb: 36, 26, 23;
+	--black-rgb: 0, 0, 0;
+	--white: #ffffff;
 
 	/* Accent roles. "vermilion" is the signal colour: burgundy on light, gold inside dark areas (see .on-ink below). */
 	--vermilion: var(--burgundy); /* buttons, dots, active states, rules */
@@ -33,10 +114,41 @@
 	--text: #241a17;
 	--text-muted: #6a5245;
 	--line: #e2cdb3;
-	--line-on-ink: rgba(245, 230, 211, 0.18);
+	--line-on-ink: rgba(var(--cream-rgb), 0.18);
 	--text-on-ink: #f5e6d3;
 	--text-on-ink-muted: #c9b6a6;
 	--positive: #9fd8b5; /* "Free", "Open" on dark */
+
+	/* Light card and window surfaces */
+	--card-light: #fff8ef; /* pills, light cards */
+	--window-bg: #fffaf3;
+	--window-bar: #ead9c4;
+	--window-dot: #d2bba0;
+	--cream-light: #fff1e0;
+	--sand: #f2dcc3;
+	--sand-2: #e8cdb0;
+	--sand-3: #d9bc9c;
+	--bronze: #b08c6c;
+	--gold-light: #ecdcbb;
+	--gold-dark: #9c7f55;
+	--burgundy-deep: #45112a;
+
+	/* Status colours (sample UIs: deadlines, approvals) */
+	--danger: #b3261e;
+	--warning: #9a6b1f;
+	--success: #2f7a4d;
+
+	/* RGB channels, for rgba(var(--…-rgb), alpha). --glow-rgb changes inside dark areas;
+	   these don't. */
+	--burgundy-rgb: 91, 23, 49;
+	--white-rgb: 255, 255, 255;
+	--paper-rgb: 251, 245, 236;
+	--window-bg-rgb: 255, 250, 243;
+	--highlight-rgb: 255, 246, 234;
+	--text-muted-rgb: 106, 82, 69;
+	--night-rgb: 10, 6, 4;
+	/* The earlier vermilion accent, still used by a few sample-UI glows. */
+	--rust-rgb: 194, 66, 26;
 
 	/* Metallic finishes (115deg) */
 	--metal-burgundy: linear-gradient(115deg, #45112a 0%, #5b1731 18%, #8a3654 34%, #6b1e3c 48%, #4a1228 62%, #7a2a49 78%, #5b1731 90%, #45112a 100%);
@@ -54,31 +166,34 @@
 	--font-billboard: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
 	--font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-	--fs-home-hero: clamp(2.9rem, 6.6vw, 5.75rem);
-	--fs-h1: clamp(2.3rem, 5.2vw, 4.2rem);
-	--fs-h2: clamp(2.1rem, 4.4vw, 3.5rem);
-	--fs-h3: clamp(1.7rem, 3.2vw, 2.6rem);
-	--fs-lede: clamp(1.05rem, 1.6vw, 1.22rem);
-	--fs-figure: clamp(2.6rem, 5vw, 4rem);
+	--fs-home-hero: clamp(2.9rem, 1.908rem + 4.41vw, 5.75rem);
+	--fs-h1: clamp(2.3rem, 1.566rem + 3.261vw, 4.2rem);
+	--fs-h2: clamp(2.1rem, 1.548rem + 2.454vw, 3.5rem);
+	--fs-h3: clamp(1.7rem, 1.355rem + 1.532vw, 2.6rem);
+	--fs-lede: clamp(1.05rem, 0.979rem + 0.316vw, 1.22rem);
+	--fs-figure: clamp(2.6rem, 2.052rem + 2.435vw, 4rem);
 
-	/* Layout */
-	--container: 1200px;
-	--gutter: clamp(16px, 4vw, 40px);
-	--section-y: clamp(64px, 9vw, 112px);
+	/* Layout. rem, not px, so the column widens when visitors scale up text. */
+	--container: 75rem;
+	--gutter: clamp(1rem, 0.156rem + 3.75vw, 2.5rem);
+	--section-y: clamp(4rem, 2.779rem + 5.427vw, 7rem);
 	--radius-card: 22px;
 	--radius-input: 14px;
-	--shadow-dark: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
+	--shadow-dark: 0 40px 80px -30px rgba(var(--black-rgb), 0.65);
 	--shadow-light: 0 30px 60px -32px rgba(60, 20, 32, 0.35);
 	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 	/* Height of the sticky header, for sticky bars and anchor offsets below it */
 	--header-h: 117px;
+
+	/* Never set font-size on :root or html: it would block the OS text scaling that the
+	   <meta name="text-scale"> tag in src/app.html opts into. */
 }
-@media (max-width: 1180px) {
+@media (max-width: 73.75em) {
 	:root {
 		--header-h: 69px;
 	}
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	:root {
 		--header-h: 63px;
 	}
@@ -92,21 +207,33 @@
 }
 html {
 	-webkit-text-size-adjust: 100%;
-	scroll-behavior: smooth;
+	/* Never scroll sideways. `clip` (unlike `hidden`) keeps position: sticky working and works on mobile Safari. */
+	overflow-x: clip;
 	/* Anchored sections stop below the sticky header */
 	scroll-padding-top: calc(var(--header-h) + 16px);
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
 }
 body {
 	margin: 0;
+	min-height: 100vh;
+	/* dvh = the visible height on mobile, without the area under the browser toolbars */
+	min-height: 100dvh;
 	background: var(--paper);
 	color: var(--text);
 	font-family: var(--font-sans);
 	font-size: 1rem;
 	line-height: 1.6;
+	/* Scales the fallback font to Manrope's x-height, so text doesn't jump when it loads */
+	font-size-adjust: from-font;
+	/* Long words and URLs wrap instead of overflowing on narrow screens */
+	overflow-wrap: break-word;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 	font-variant-numeric: lining-nums;
-	overflow-x: hidden;
+	overflow-x: clip;
+	max-width: 100%;
 }
 img,
 svg,
@@ -349,7 +476,7 @@ ol {
 .section-head {
 	display: grid;
 	gap: 18px;
-	margin-bottom: clamp(36px, 5vw, 64px);
+	margin-bottom: clamp(2.25rem, 1.565rem + 3.043vw, 4rem);
 	max-width: 820px;
 }
 .section-head--center {
@@ -363,7 +490,7 @@ ol {
 	align-items: end;
 	gap: 24px 64px;
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.section-head--split {
 		grid-template-columns: 1fr;
 	}
@@ -390,10 +517,17 @@ ol {
 	white-space: nowrap;
 	transition:
 		background-position 0.8s var(--ease),
-		transform 0.25s var(--ease),
 		box-shadow 0.25s var(--ease),
 		border-color 0.25s,
 		color 0.25s;
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			background-position 0.8s var(--ease),
+			translate 0.25s var(--ease),
+			box-shadow 0.25s var(--ease),
+			border-color 0.25s,
+			color 0.25s;
+	}
 }
 .btn--primary {
 	background: var(--metal-copper);
@@ -404,7 +538,9 @@ ol {
 }
 .btn--primary:hover {
 	background-position: 100% 0;
-	transform: translateY(-1px);
+	@media (prefers-reduced-motion: no-preference) {
+		translate: 0 -1px;
+	}
 }
 .btn--big {
 	min-height: 56px;
@@ -416,16 +552,16 @@ ol {
 .btn--ghost {
 	background: transparent;
 	color: var(--cream);
-	border: 1px solid rgba(245, 230, 211, 0.45);
+	border: 1px solid rgba(var(--cream-rgb), 0.45);
 }
 .btn--ghost:hover {
 	border-color: var(--cream);
-	background: rgba(245, 230, 211, 0.06);
+	background: rgba(var(--cream-rgb), 0.06);
 }
 .btn--outline {
 	background: transparent;
 	color: var(--ink);
-	border: 1px solid rgba(30, 20, 16, 0.3);
+	border: 1px solid rgba(var(--text-rgb), 0.3);
 }
 .btn--outline:hover {
 	border-color: var(--ink);
@@ -436,10 +572,14 @@ ol {
 	font-size: 0.85rem;
 }
 .btn .arrow {
-	transition: transform 0.3s var(--ease);
+	@media (prefers-reduced-motion: no-preference) {
+		transition: translate 0.3s var(--ease);
+	}
 }
 .btn:hover .arrow {
-	transform: translateX(3px);
+	@media (prefers-reduced-motion: no-preference) {
+		translate: 3px 0;
+	}
 }
 
 /* ---------- Pills, badges, chips ---------- */
@@ -451,7 +591,7 @@ ol {
 	padding: 0 14px;
 	border-radius: 999px;
 	border: 1px solid var(--line);
-	background: #fff8ef;
+	background: var(--card-light);
 	font-size: 0.82rem;
 	font-weight: 700;
 	text-decoration: none;
@@ -465,7 +605,7 @@ a.pill:hover {
 }
 .on-ink .pill,
 .section--ink .pill {
-	background: rgba(245, 230, 211, 0.06);
+	background: rgba(var(--cream-rgb), 0.06);
 	border-color: var(--line-on-ink);
 	color: var(--cream);
 }
@@ -492,7 +632,7 @@ a.pill:hover {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	height: 26px;
+	min-height: 26px;
 	padding: 0 11px;
 	border-radius: 999px;
 	font-size: 0.68rem;
@@ -516,7 +656,7 @@ a.pill:hover {
 .badge--demo {
 	background: rgba(var(--glow-2-rgb), 0.18);
 	color: var(--vermilion-deep);
-	border: 1px dashed rgba(178, 58, 20, 0.5);
+	border: 1px dashed rgba(var(--glow-rgb), 0.5);
 }
 .on-ink .badge--demo,
 .section--ink .badge--demo {
@@ -538,8 +678,9 @@ a.pill:hover {
 .kicker__num {
 	display: grid;
 	place-items: center;
-	width: 30px;
-	height: 30px;
+	/* rem, so the circle grows with the number inside it */
+	width: 1.875rem;
+	height: 1.875rem;
 	border-radius: 50%;
 	background: var(--ink);
 	color: var(--cream);
@@ -573,7 +714,11 @@ a.pill:hover {
 	inset: -4px;
 	border-radius: 50%;
 	border: 2px solid var(--vermilion);
-	animation: breathe 2.4s ease-out infinite;
+	/* Static ring under reduced motion; the pulse is opt-in */
+	opacity: 0.5;
+	@media (prefers-reduced-motion: no-preference) {
+		animation: breathe 2.4s ease-out infinite;
+	}
 }
 @keyframes breathe {
 	0% {
@@ -591,23 +736,24 @@ a.pill:hover {
 	display: grid;
 	place-items: center;
 	flex: none;
-	width: 44px;
-	height: 44px;
+	/* rem, not px: the disc holds text (province codes, numbers) and grows with it */
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: 50%;
 	background: var(--metal-champagne);
 	color: var(--ink);
 	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.7),
-		0 6px 14px -8px rgba(0, 0, 0, 0.5);
+		inset 0 1px 0 rgba(var(--white-rgb), 0.7),
+		0 6px 14px -8px rgba(var(--black-rgb), 0.5);
 	transition: background 0.3s;
 }
 .disc--sm {
-	width: 32px;
-	height: 32px;
+	width: 2rem;
+	height: 2rem;
 }
 .disc--lg {
-	width: 56px;
-	height: 56px;
+	width: 3.5rem;
+	height: 3.5rem;
 }
 .disc-host:hover .disc {
 	background: var(--metal-copper);
@@ -623,7 +769,7 @@ a.pill:hover {
 /* Window frame */
 .window {
 	border-radius: 18px;
-	background: #fffaf3;
+	background: var(--window-bg);
 	border: 1px solid var(--line);
 	box-shadow: var(--shadow-light);
 	overflow: hidden;
@@ -633,9 +779,9 @@ a.pill:hover {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	height: 40px;
+	min-height: 40px;
 	padding: 0 14px;
-	background: #ead9c4;
+	background: var(--window-bar);
 	font-size: 0.78rem;
 	font-weight: 700;
 	color: var(--text-muted);
@@ -648,7 +794,7 @@ a.pill:hover {
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
-	background: #d2bba0;
+	background: var(--window-dot);
 }
 .window__dots i:first-child {
 	background: var(--vermilion);
@@ -660,17 +806,21 @@ a.pill:hover {
 /* Fine grid texture for dark cards */
 .grid-texture {
 	background-image:
-		linear-gradient(rgba(245, 230, 211, 0.06) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(245, 230, 211, 0.06) 1px, transparent 1px);
+		linear-gradient(rgba(var(--cream-rgb), 0.06) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(var(--cream-rgb), 0.06) 1px, transparent 1px);
 	background-size: 30px 30px;
 }
 
 /* Cards: lift + copper bottom line on hover */
+/* Under reduced motion the line simply appears, and the card doesn't move. */
 .card-hover {
 	position: relative;
-	transition:
-		transform 0.35s var(--ease),
-		box-shadow 0.35s var(--ease);
+	transition: box-shadow 0.35s var(--ease);
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			translate 0.35s var(--ease),
+			box-shadow 0.35s var(--ease);
+	}
 }
 .card-hover::after {
 	content: '';
@@ -682,11 +832,15 @@ a.pill:hover {
 	background: var(--metal-copper);
 	transform: scaleX(0);
 	transform-origin: left;
-	transition: transform 0.35s var(--ease);
 	border-radius: 0 0 var(--radius-card) var(--radius-card);
+	@media (prefers-reduced-motion: no-preference) {
+		transition: transform 0.35s var(--ease);
+	}
 }
 .card-hover:hover {
-	transform: translateY(-4px);
+	@media (prefers-reduced-motion: no-preference) {
+		translate: 0 -4px;
+	}
 }
 .card-hover:hover::after {
 	transform: scaleX(1);
@@ -728,33 +882,25 @@ a.pill:hover {
 	color: var(--text-muted);
 }
 
-/* Reveal (fade-up), applied by the reveal action */
-.reveal {
-	opacity: 0;
-	transform: translateY(14px);
-	transition:
-		opacity 0.7s var(--ease),
-		transform 0.7s var(--ease);
-	transition-delay: var(--delay, 0ms);
-}
-.reveal.is-in {
-	opacity: 1;
-	transform: none;
+/* Reveal (fade-up), applied by the reveal action. Content is visible by default; the
+   fade-up only exists without reduced motion, so nothing is ever left at opacity 0. */
+@media (prefers-reduced-motion: no-preference) {
+	.reveal {
+		opacity: 0;
+		translate: 0 14px;
+		transition:
+			opacity 0.7s var(--ease),
+			translate 0.7s var(--ease);
+		transition-delay: var(--delay, 0ms);
+	}
+	.reveal.is-in {
+		opacity: 1;
+		translate: none;
+	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.001ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.001ms !important;
-	}
-	.reveal {
-		opacity: 1;
-		transform: none;
-	}
-}
+/* ---------- Reduced motion ----------
+   There is deliberately no global "kill all animations" rule: shrinking every animation to
+   0.01ms can make some of them more jarring. Each animation handles reduced motion itself,
+   right where it's defined: motion opts in inside @media (prefers-reduced-motion: no-preference),
+   or is softened inside @media (prefers-reduced-motion: reduce). */

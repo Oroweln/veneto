@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import { createDemo } from '$lib/actions/demo.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { createDemo } from '#lib/actions/demo.svelte.js';
 	import BrowserFrame from './BrowserFrame.svelte';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons';
@@ -24,7 +24,6 @@
 		touched?: boolean;
 	} = $props();
 
-	const i18n = useI18n();
 	const demo = createDemo(() => items.length);
 	let saved = $state<number[]>([]);
 	$effect(() => {
@@ -44,10 +43,10 @@
 			<span class="head__tags">
 				{#if saved.length}
 					{#key saved.length}
-						<span class="saved-count"><Icon name="star" size={12} stroke={2} />{i18n.t('common.try.savedCount', { n: saved.length })}</span>
+						<span class="saved-count"><Icon name="star" size={12} stroke={2} />{m.common_try_savedCount({ n: saved.length })}</span>
 					{/key}
 				{/if}
-				<span class="badge badge--demo">{i18n.t('common.sample')}</span>
+				<span class="badge badge--demo">{m.common_sample()}</span>
 			</span>
 		</div>
 		<ul class="listings" class:interactive>
@@ -71,7 +70,7 @@
 							class:on={saved.includes(i)}
 							type="button"
 							aria-pressed={saved.includes(i)}
-							aria-label={i18n.t('common.try.save', { name: l.name })}
+							aria-label={m.common_try_save({ name: l.name })}
 							onclick={() => toggleSave(i)}
 						>
 							<Icon name="star" size={18} stroke={1.8} />
@@ -111,7 +110,10 @@
 		color: var(--cream);
 		font-size: 0.66rem;
 		font-weight: 800;
-		animation: pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+		/* The pop is opt-in: under reduced motion the count simply appears */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+		}
 	}
 	.saved-count :global(path) {
 		fill: currentColor;
@@ -129,11 +131,18 @@
 		border-radius: 14px;
 		background: var(--surface);
 		border: 1px solid var(--line);
+		/* Under reduced motion the open row is marked by colour and shadow only; the nudge is opt-in */
 		transition:
 			background 0.3s,
 			border-color 0.3s,
-			box-shadow 0.3s,
-			transform 0.3s var(--ease);
+			box-shadow 0.3s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				background 0.3s,
+				border-color 0.3s,
+				box-shadow 0.3s,
+				translate 0.3s var(--ease);
+		}
 	}
 	.body {
 		flex: 1;
@@ -181,9 +190,13 @@
 	.interactive .place {
 		grid-template-rows: 0fr;
 		opacity: 0;
-		transition:
-			grid-template-rows 0.4s var(--ease),
-			opacity 0.3s;
+		/* Under reduced motion the place line opens at once and fades in; the slide is opt-in */
+		transition: opacity 0.3s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				grid-template-rows 0.4s var(--ease),
+				opacity 0.3s;
+		}
 	}
 	.interactive .place > span {
 		overflow: hidden;
@@ -193,14 +206,18 @@
 		opacity: 1;
 	}
 	.interactive .listing:hover {
-		border-color: rgba(194, 66, 26, 0.35);
-		transform: translateX(4px);
+		border-color: rgba(var(--rust-rgb), 0.35);
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 4px 0;
+		}
 	}
 	.interactive .listing.open {
-		background: #fffaf3;
+		background: var(--window-bg);
 		border-color: var(--vermilion);
-		box-shadow: 0 14px 28px -18px rgba(36, 26, 23, 0.55);
-		transform: translateX(6px);
+		box-shadow: 0 14px 28px -18px rgba(var(--text-rgb), 0.55);
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 6px 0;
+		}
 	}
 	.interactive .listing:not(.open) .disc {
 		filter: saturate(0.5);
@@ -223,13 +240,21 @@
 		transition:
 			color 0.2s,
 			background 0.2s,
-			border-color 0.2s,
-			transform 0.2s;
+			border-color 0.2s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				color 0.2s,
+				background 0.2s,
+				border-color 0.2s,
+				scale 0.2s;
+		}
 	}
 	.star:hover {
 		color: var(--vermilion);
 		border-color: var(--vermilion);
-		transform: scale(1.08);
+		@media (prefers-reduced-motion: no-preference) {
+			scale: 1.08;
+		}
 	}
 	.star:focus-visible {
 		outline: 2px solid var(--vermilion);
@@ -239,14 +264,16 @@
 		color: var(--cream);
 		background: var(--vermilion);
 		border-color: var(--vermilion);
-		animation: pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+		@media (prefers-reduced-motion: no-preference) {
+			animation: pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+		}
 	}
 	.star.on :global(path) {
 		fill: currentColor;
 	}
 	@keyframes pop {
 		from {
-			transform: scale(0.6);
+			scale: 0.6;
 		}
 	}
 </style>

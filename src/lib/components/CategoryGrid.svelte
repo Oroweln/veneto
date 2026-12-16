@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { reveal } from '$lib/actions/reveal';
-	import { useI18n } from '$lib/i18n';
+	import { reveal } from '#lib/actions/reveal.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
 	import type { IconName } from './icons';
 	import Icon from './Icon.svelte';
 
@@ -16,7 +17,6 @@
 		join: { text: string; cta: string; href: string };
 	} = $props();
 
-	const i18n = useI18n();
 	// The join tile fills the last row of the 3-column grid.
 	const joinSpan = $derived(3 - (items.length % 3));
 </script>
@@ -26,12 +26,12 @@
 		<li class="tile" use:reveal={(i % 3) * 40}>
 			<span class="tile__icon disc"><Icon name={s.icon} size={20} /></span>
 			<span class="tile__num">{String(i + 1).padStart(2, '0')}</span>
-			<span class="tile__name">{i18n.t(`${prefix}.${s.id}`)}</span>
+			<span class="tile__name">{msg(`${prefix}.${s.id}`)}</span>
 		</li>
 	{/each}
 	<li class="tile tile--join on-ink span-{joinSpan}" use:reveal={40}>
 		<span class="tile__name">{join.text}</span>
-		<a class="btn btn--primary btn--sm" href={i18n.path(join.href)}>{join.cta} <span class="arrow">→</span></a>
+		<a class="btn btn--primary btn--sm" href={localizeHref(join.href)}>{join.cta} <span class="arrow">→</span></a>
 	</li>
 </ul>
 
@@ -90,7 +90,7 @@
 	.span-3 {
 		grid-column: 1 / -1;
 	}
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -99,7 +99,7 @@
 			grid-column: auto;
 		}
 	}
-	@media (max-width: 520px) {
+	@media (max-width: 32.5em) {
 		.grid {
 			grid-template-columns: 1fr;
 		}

@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import { reveal } from '$lib/actions/reveal';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
+	import { reveal } from '#lib/actions/reveal.js';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons';
 
-	const i18n = useI18n();
 
 	// Live sections only.
 	const steps: { href: string; key: string; icon: IconName; recommended?: boolean }[] = [
@@ -17,16 +18,16 @@
 <section class="section">
 	<div class="container">
 		<div class="section-head">
-			<p class="eyebrow">{i18n.t('next.eyebrow')}</p>
-			<h2 class="h2">{i18n.t('next.title')}</h2>
+			<p class="eyebrow">{m.next_eyebrow()}</p>
+			<h2 class="h2">{m.next_title()}</h2>
 		</div>
 		<ul class="steps">
 			{#each steps as s, i (s.href)}
 				<li use:reveal={i * 40}>
-					<a class="step card-hover disc-host" class:recommended={s.recommended} class:ink-scope={s.recommended} href={i18n.path(s.href)}>
+					<a class="step card-hover disc-host" class:recommended={s.recommended} class:ink-scope={s.recommended} href={localizeHref(s.href)}>
 						<span class="disc"><Icon name={s.icon} size={20} /></span>
-						<span class="step__name">{i18n.t(`next.${s.key}.name`)}</span>
-						<span class="step__text">{i18n.t(`next.${s.key}.text`)}</span>
+						<span class="step__name">{msg(`next.${s.key}.name`)}</span>
+						<span class="step__text">{msg(`next.${s.key}.text`)}</span>
 						<span class="arrow-circle"><Icon name="arrow" size={16} /></span>
 					</a>
 				</li>
@@ -50,7 +51,7 @@
 		align-content: start;
 		padding: 24px;
 		border-radius: var(--radius-card);
-		background: #fffaf3;
+		background: var(--window-bg);
 		border: 1px solid var(--line);
 		text-decoration: none;
 		overflow: hidden;
@@ -76,7 +77,7 @@
 	.arrow-circle {
 		margin-top: 6px;
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 47.5em) {
 		.steps {
 			grid-template-columns: 1fr;
 		}

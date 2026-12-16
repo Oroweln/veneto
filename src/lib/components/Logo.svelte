@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PROVINCE_SHAPES, TOWNS } from '$lib/data/veneto-geo';
+	import { PROVINCE_SHAPES, TOWNS } from '#lib/data/veneto-geo.js';
 
 	let { size = 44 }: { size?: number } = $props();
 
@@ -30,8 +30,8 @@
 			radial-gradient(80% 80% at 30% 20%, rgba(var(--glow-rgb), 0.22), transparent 70%),
 			var(--ink-2);
 		box-shadow:
-			inset 0 0 0 1px rgba(245, 230, 211, 0.28),
-			0 8px 20px -10px rgba(0, 0, 0, 0.6);
+			inset 0 0 0 1px rgba(var(--cream-rgb), 0.28),
+			0 8px 20px -10px rgba(var(--black-rgb), 0.6);
 	}
 	svg {
 		width: 74%;

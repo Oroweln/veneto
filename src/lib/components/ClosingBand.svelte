@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import AppBadges from './AppBadges.svelte';
 	import VenetoMap from './VenetoMap.svelte';
-	import { useI18n } from '$lib/i18n';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
 
 	let {
 		eyebrow,
@@ -25,7 +25,6 @@
 		children?: Snippet;
 	} = $props();
 
-	const i18n = useI18n();
 </script>
 
 <section class="band on-ink">
@@ -44,8 +43,8 @@
 		{#if text}<p class="lede">{text}</p>{/if}
 		{@render children?.()}
 		<div class="actions">
-			<a class="btn btn--primary btn--big" href={i18n.path(href)}>{cta} <span class="arrow">→</span></a>
-			{#if secondary}<a class="btn btn--ghost" href={i18n.path(secondary.href)}>{secondary.label}</a>{/if}
+			<a class="btn btn--primary btn--big" href={localizeHref(href)}>{cta} <span class="arrow">→</span></a>
+			{#if secondary}<a class="btn btn--ghost" href={localizeHref(secondary.href)}>{secondary.label}</a>{/if}
 		</div>
 		{#if badges}<AppBadges />{/if}
 	</div>
@@ -57,7 +56,7 @@
 		overflow: hidden;
 		background: var(--hero);
 		color: var(--cream);
-		padding-block: clamp(72px, 10vw, 128px);
+		padding-block: clamp(4.5rem, 3.13rem + 6.087vw, 8rem);
 		isolation: isolate;
 	}
 	.band::before {
@@ -94,13 +93,13 @@
 		justify-items: start;
 	}
 	.title {
-		font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+		font-size: clamp(2.6rem, 1.582rem + 4.525vw, 5.4rem);
 		max-width: 16ch;
 		line-height: 1.02;
 	}
 	.title--lines {
 		max-width: none;
-		font-size: clamp(2.1rem, 5.4vw, 4.6rem);
+		font-size: clamp(2.1rem, 1.203rem + 3.988vw, 4.6rem);
 		text-transform: uppercase;
 		letter-spacing: 0;
 	}

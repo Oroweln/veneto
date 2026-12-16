@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import type { Province } from '$lib/data/provinces';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
+	import type { Province } from '#lib/data/provinces.js';
 	import ProvinceMap from './ProvinceMap.svelte';
 	import Icon from './Icon.svelte';
 
@@ -10,7 +12,6 @@
 		onhover
 	}: { province: Province; active?: boolean; onhover?: (on: boolean) => void } = $props();
 
-	const i18n = useI18n();
 </script>
 
 <article
@@ -27,13 +28,13 @@
 	</div>
 	<div class="body">
 		<h3 class="name">{province.name.toUpperCase()}</h3>
-		<p class="focus">{i18n.t(`content.provinces.${province.id}.focus`)}</p>
+		<p class="focus">{msg(`content.provinces.${province.id}.focus`)}</p>
 		<div class="counts">
-			<span class="pill"><strong>{province.platform.companies}</strong> {i18n.t('territory.companies')}</span>
-			<span class="pill"><strong>{province.platform.opportunities}</strong> {i18n.t('territory.opportunities')}</span>
+			<span class="pill"><strong>{province.platform.companies}</strong> {m.territory_companies()}</span>
+			<span class="pill"><strong>{province.platform.opportunities}</strong> {m.territory_opportunities()}</span>
 		</div>
-		<a class="go" href={i18n.path(`/territories/${province.id}`)}>
-			{i18n.t('territory.explore', { name: province.name })}
+		<a class="go" href={localizeHref(`/territories/${province.id}`)}>
+			{m.territory_explore({ name: province.name })}
 			<span class="arrow-circle"><Icon name="arrow" size={16} /></span>
 		</a>
 	</div>
@@ -49,9 +50,13 @@
 		color: var(--cream);
 		overflow: hidden;
 		border: 1px solid var(--line-on-ink);
-		transition:
-			transform 0.35s var(--ease),
-			border-color 0.35s;
+		/* The hover lift (translate, from .card-hover) is opt-in; the border fade always runs */
+		transition: border-color 0.35s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				translate 0.35s var(--ease),
+				border-color 0.35s;
+		}
 	}
 	.tcard.active {
 		border-color: rgba(var(--glow-rgb), 0.7);
@@ -60,7 +65,7 @@
 		position: relative;
 		height: 170px;
 		padding: 16px 18px 8px;
-		background-color: rgba(0, 0, 0, 0.15);
+		background-color: rgba(var(--black-rgb), 0.15);
 	}
 	.art::before {
 		content: '';

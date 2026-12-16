@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { useI18n } from '$lib/i18n';
-	import { FOOTER_COLUMNS } from '$lib/data/nav';
-	import logoMark from '$lib/assets/logo-mark.svg';
-	import logoWordmark from '$lib/assets/logo-wordmark.svg';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
+	import { FOOTER_COLUMNS } from '#lib/data/nav.js';
+	import logoMark from '#lib/assets/logo-mark.svg';
+	import logoWordmark from '#lib/assets/logo-wordmark.svg';
 	import LangSwitch from './LangSwitch.svelte';
 	import AppBadges from './AppBadges.svelte';
 	import Icon from './Icon.svelte';
 
-	const i18n = useI18n();
 	const year = new Date().getFullYear();
 	const ZOE = 'https://zoemilano.rs/';
 
@@ -24,26 +25,26 @@
 		<div class="brand-col">
 			<div class="brand-main">
 			<img class="mark" src={logoMark} alt="" width="110" height="110" />
-			<img class="wordmark" src={logoWordmark} alt={i18n.t('brand.name')} width="420" height="36" />
-			<p class="claim statement">{i18n.t('footer.statement')}</p>
-			<p class="about">{i18n.t('footer.about')}</p>
+			<img class="wordmark" src={logoWordmark} alt={m.brand_name()} width="420" height="36" />
+			<p class="claim statement">{m.footer_statement()}</p>
+			<p class="about">{m.footer_about()}</p>
 			<p class="provided">
-				{i18n.t('footer.provided')}
+				{m.footer_provided()}
 				<a class="owner-link" href={ZOE} target="_blank" rel="noopener">
-					ZOE MILANO d.o.o.<Icon name="arrowUpRight" size={13} /><span class="sr-only">({i18n.t('common.newTab')})</span>
+					ZOE MILANO d.o.o.<Icon name="arrowUpRight" size={13} /><span class="sr-only">({m.common_newTab()})</span>
 				</a>
 			</p>
 			</div>
 			<div class="brand-side">
 			<p class="independence">
-				{i18n.t('footer.independence')}
-				<a href={i18n.path('/legal')}>{i18n.t('footer.readStatement')}</a>
+				{m.footer_independence()}
+				<a href={localizeHref('/legal')}>{m.footer_readStatement()}</a>
 			</p>
 			<div class="socials">
 				{#each socials as s (s.name)}
-					<span class="social" title="{s.name} · {i18n.t('common.soon')}">
+					<span class="social" title="{s.name} · {m.common_soon()}">
 						<span aria-hidden="true">{s.short}</span>
-						<span class="sr-only">{s.name} · {i18n.t('common.soon')}</span>
+						<span class="sr-only">{s.name} · {m.common_soon()}</span>
 					</span>
 				{/each}
 			</div>
@@ -53,24 +54,24 @@
 		</div>
 
 		{#each FOOTER_COLUMNS as col (col.key)}
-			<nav class="col" aria-label={i18n.t(`nav.groups.${col.key}`)}>
-				<p class="col__title">{i18n.t(`nav.groups.${col.key}`)}</p>
+			<nav class="col" aria-label={msg(`nav.groups.${col.key}`)}>
+				<p class="col__title">{msg(`nav.groups.${col.key}`)}</p>
 				<ul>
 					{#each col.items as item (item.href + item.key)}
-						<li><a href={i18n.path(item.href)}>{i18n.t(`footer.links.${item.key}`)}</a></li>
+						<li><a href={localizeHref(item.href)}>{msg(`footer.links.${item.key}`)}</a></li>
 					{/each}
 				</ul>
 			</nav>
 		{/each}
 	</div>
 	<div class="container bottom">
-		<p>{i18n.t('brand.name')} · {i18n.t('footer.bottomLine')}</p>
+		<p>{m.brand_name()} · {m.footer_bottomLine()}</p>
 		<p>
 			© {year}
 			<a class="owner-link" href={ZOE} target="_blank" rel="noopener">
-				{i18n.t('brand.owner')}<Icon name="arrowUpRight" size={13} /><span class="sr-only">({i18n.t('common.newTab')})</span>
+				{m.brand_owner()}<Icon name="arrowUpRight" size={13} /><span class="sr-only">({m.common_newTab()})</span>
 			</a>
-			· {i18n.t('footer.owner')}
+			· {m.footer_owner()}
 		</p>
 	</div>
 </footer>
@@ -94,14 +95,14 @@
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		gap: 40px 28px;
-		padding-block: clamp(56px, 7vw, 88px) 40px;
+		padding-block: clamp(3.5rem, 2.697rem + 3.567vw, 5.5rem) 40px;
 	}
 	/* Brand row above the link columns */
 	.brand-col {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-		gap: 32px clamp(32px, 6vw, 96px);
+		gap: 32px clamp(2rem, 0.839rem + 5.161vw, 6rem);
 		align-items: end;
 		padding-bottom: 40px;
 		border-bottom: 1px solid var(--line-on-ink);
@@ -153,8 +154,9 @@
 	.social {
 		display: grid;
 		place-items: center;
-		width: 38px;
-		height: 38px;
+		/* rem, so the circle grows with the text inside it */
+		width: 2.375rem;
+		height: 2.375rem;
 		border-radius: 50%;
 		border: 1px solid var(--line-on-ink);
 		font-size: 0.72rem;
@@ -207,12 +209,12 @@
 		color: var(--cream);
 		text-decoration-color: var(--cream);
 	}
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.brand-col {
 			grid-template-columns: 1fr;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 47.5em) {
 		.footer__inner {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { PROVINCE_SHAPES, REGION_VIEWBOX, TOWNS } from '$lib/data/veneto-geo';
-	import { PROVINCE_BY_CODE, PROVINCES, type ProvinceCode } from '$lib/data/provinces';
-	import { useI18n } from '$lib/i18n';
+	import { PROVINCE_SHAPES, REGION_VIEWBOX, TOWNS } from '#lib/data/veneto-geo.js';
+	import { PROVINCE_BY_CODE, PROVINCES, type ProvinceCode } from '#lib/data/provinces.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { msg } from '#lib/i18n.js';
 
 	type Tone = 'metal' | 'outline' | 'copper' | 'watermark';
 
@@ -13,6 +14,7 @@
 		flows = false,
 		links = false,
 		intro = false,
+		paused = false,
 		onhover,
 		title
 	}: {
@@ -25,11 +27,12 @@
 		links?: boolean;
 		/** Entrance animation on first paint: provinces draw in, then capitals, labels and routes. */
 		intro?: boolean;
+		/** Stops the looping route animation, e.g. from a parent's MotionToggle (WCAG 2.2.2). */
+		paused?: boolean;
 		onhover?: (code: ProvinceCode | null) => void;
 		title?: string;
 	} = $props();
 
-	const i18n = useI18n();
 
 	const uid = $props.id();
 	const codes = PROVINCES.map((p) => p.code);
@@ -78,6 +81,7 @@
 	class="map tone-{tone}"
 	class:has-highlight={highlight !== null}
 	class:intro
+	class:paused
 	viewBox="{pad.x} {pad.y} {pad.w} {pad.h}"
 	role={title ? 'img' : undefined}
 	aria-label={title}
@@ -86,15 +90,15 @@
 >
 	<defs>
 		<linearGradient id="{uid}-metal" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#fff1e0" />
-			<stop offset="0.35" stop-color="#e8cdb0" />
-			<stop offset="0.6" stop-color="#f2dcc3" />
-			<stop offset="1" stop-color="#b08c6c" />
+			<stop offset="0" style="stop-color: var(--cream-light)" />
+			<stop offset="0.35" style="stop-color: var(--sand-2)" />
+			<stop offset="0.6" style="stop-color: var(--sand)" />
+			<stop offset="1" style="stop-color: var(--bronze)" />
 		</linearGradient>
 		<linearGradient id="{uid}-copper" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#ecdcbb" />
-			<stop offset="0.45" stop-color="#c4a477" />
-			<stop offset="1" stop-color="#9c7f55" />
+			<stop offset="0" style="stop-color: var(--gold-light)" />
+			<stop offset="0.45" style="stop-color: var(--gold)" />
+			<stop offset="1" style="stop-color: var(--gold-dark)" />
 		</linearGradient>
 	</defs>
 
@@ -103,7 +107,7 @@
 			{@const lit = highlight === code}
 			{#if links}
 				<a
-					href={i18n.path(`/territories/${PROVINCE_BY_CODE[code].id}`)}
+					href={localizeHref(`/territories/${PROVINCE_BY_CODE[code].id}`)}
 					aria-label={PROVINCE_BY_CODE[code].name}
 					onmouseenter={() => onhover?.(code)}
 					onmouseleave={() => onhover?.(null)}
@@ -147,7 +151,7 @@
 				<path class="packet packet--out" d={out.d} style="animation-delay: {-i * 1.1}s" />
 				{#if !out.hideLabel}
 					<text class="out-label" x={out.x} y={out.y} text-anchor={out.anchor}>
-						{i18n.t(`home.hero.${out.key}`)}
+						{msg(`home.hero.${out.key}`)}
 					</text>
 				{/if}
 			{/each}
@@ -192,7 +196,7 @@
 			fill 0.35s;
 	}
 	.tone-metal .prov {
-		stroke: rgba(245, 230, 211, 0.85);
+		stroke: rgba(var(--cream-rgb), 0.85);
 		stroke-width: 2;
 	}
 	.tone-metal.has-highlight .prov:not(.lit) {
@@ -200,7 +204,7 @@
 	}
 	.tone-outline .prov {
 		fill: rgba(var(--glow-rgb), 0.04);
-		stroke: rgba(36, 26, 23, 0.35);
+		stroke: rgba(var(--text-rgb), 0.35);
 		stroke-width: 2;
 	}
 	.tone-outline .prov.lit {
@@ -212,8 +216,8 @@
 		stroke-width: 6;
 	}
 	.tone-watermark .prov {
-		fill: rgba(245, 230, 211, 0.04);
-		stroke: rgba(245, 230, 211, 0.16);
+		fill: rgba(var(--cream-rgb), 0.04);
+		stroke: rgba(var(--cream-rgb), 0.16);
 		stroke-width: 2;
 	}
 	a:hover .prov:not(.lit),
@@ -231,10 +235,13 @@
 
 	.route {
 		fill: none;
-		stroke: rgba(194, 66, 26, 0.75);
+		stroke: rgba(var(--rust-rgb), 0.75);
 		stroke-width: 3;
 		stroke-dasharray: 4 9;
-		animation: dash 3.6s linear infinite;
+		/* Static dashed routes under reduced motion; the marching dashes are opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: dash 3.6s linear infinite;
+		}
 	}
 	.route--out {
 		stroke: rgba(var(--glow-2-rgb), 0.7);
@@ -246,7 +253,13 @@
 		stroke-linecap: round;
 		stroke-dasharray: 1 1400;
 		stroke-dashoffset: 1401;
-		animation: travel 4.6s var(--ease) infinite;
+		/* The travelling packets only exist as motion: hidden under reduced motion */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: travel 4.6s var(--ease) infinite;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			display: none;
+		}
 	}
 	.packet--out {
 		stroke: var(--apricot);
@@ -254,7 +267,7 @@
 	}
 	.out-label {
 		font-family: var(--font-sans);
-		font-size: 26px;
+		font-size: 1.625rem;
 		font-weight: 800;
 		letter-spacing: 0.18em;
 		fill: var(--apricot);
@@ -291,26 +304,30 @@
 		stroke-width: 3;
 		transform-box: fill-box;
 		transform-origin: center;
-		animation: pulse 2.4s ease-out infinite;
+		/* Static ring under reduced motion; the pulse is opt-in */
+		opacity: 0.5;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: pulse 2.4s ease-out infinite;
+		}
 	}
 	@keyframes pulse {
 		from {
-			transform: scale(0.8);
+			scale: 0.8;
 			opacity: 0.9;
 		}
 		to {
-			transform: scale(2.6);
+			scale: 2.6;
 			opacity: 0;
 		}
 	}
 	.cap-label {
 		font-family: var(--font-sans);
-		font-size: 24px;
+		font-size: 1.5rem;
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		fill: var(--ink);
 		paint-order: stroke;
-		stroke: rgba(255, 246, 234, 0.8);
+		stroke: rgba(var(--highlight-rgb), 0.8);
 		stroke-width: 6px;
 		stroke-linejoin: round;
 	}
@@ -326,26 +343,38 @@
 	}
 
 	/* Intro: outlines draw in province by province, the fill floods in behind,
-	   then the capitals pop, the names appear and the routes switch on. */
+	   then the capitals pop, the names appear and the routes switch on.
+	   The whole sequence is opt-in: under reduced motion the finished map shows at once
+	   (with stroke-dasharray 1 1 on pathLength 1, the outline is drawn in full). */
 	.intro .prov {
 		stroke-dasharray: 1 1;
-		animation:
-			map-draw 1.3s var(--ease) calc(0.45s + var(--i) * 0.12s) both,
-			map-fill 0.9s ease-out calc(1s + var(--i) * 0.12s) both;
+		@media (prefers-reduced-motion: no-preference) {
+			animation:
+				map-draw 1.3s var(--ease) calc(0.45s + var(--i) * 0.12s) both,
+				map-fill 0.9s ease-out calc(1s + var(--i) * 0.12s) both;
+		}
 	}
 	.intro .cap {
-		animation: map-fade 0.3s ease-out calc(1.7s + var(--i) * 0.09s) both;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: map-fade 0.3s ease-out calc(1.7s + var(--i) * 0.09s) both;
+		}
 	}
 	.intro .dot {
 		transform-box: fill-box;
 		transform-origin: center;
-		animation: map-pop 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) calc(1.7s + var(--i) * 0.09s) both;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: map-pop 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) calc(1.7s + var(--i) * 0.09s) both;
+		}
 	}
 	.intro .cap-label {
-		animation: map-fade 0.6s ease-out calc(2s + var(--i) * 0.07s) both;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: map-fade 0.6s ease-out calc(2s + var(--i) * 0.07s) both;
+		}
 	}
 	.intro .flows {
-		animation: map-fade 1.2s ease-out 2.3s both;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: map-fade 1.2s ease-out 2.3s both;
+		}
 	}
 	@keyframes map-draw {
 		from {
@@ -365,10 +394,10 @@
 	}
 	@keyframes map-pop {
 		from {
-			transform: scale(0);
+			scale: 0;
 		}
 		to {
-			transform: scale(1);
+			scale: 1;
 		}
 	}
 	@keyframes map-fade {
@@ -379,19 +408,10 @@
 
 	:global(.is-offscreen) .route,
 	:global(.is-offscreen) .packet,
-	:global(.is-offscreen) .ring {
+	:global(.is-offscreen) .ring,
+	.paused .route,
+	.paused .packet,
+	.paused .ring {
 		animation-play-state: paused;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.packet {
-			display: none;
-		}
-		.intro .prov,
-		.intro .cap,
-		.intro .dot,
-		.intro .cap-label,
-		.intro .flows {
-			animation: none;
-		}
 	}
 </style>

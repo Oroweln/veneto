@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { formatNumber, useI18n } from '$lib/i18n';
-	import { prefersReducedMotion } from '$lib/actions/reveal';
+	import { formatNumber } from '#lib/i18n.js';
+	import { prefersReducedMotion } from '#lib/actions/reveal.js';
 
 	let {
 		value,
@@ -10,7 +10,6 @@
 		duration = 1400
 	}: { value: number; prefix?: string; suffix?: string; duration?: number } = $props();
 
-	const i18n = useI18n();
 	// Server render shows the final figure; the count-up only runs once on screen.
 	let shown = $state(0);
 	let animating = $state(false);
@@ -40,7 +39,7 @@
 	});
 </script>
 
-<span bind:this={el} class="count">{prefix}{formatNumber(i18n.lang, display)}{suffix}</span>
+<span bind:this={el} class="count">{prefix}{formatNumber(display)}{suffix}</span>
 
 <style>
 	.count {

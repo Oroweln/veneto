@@ -20,16 +20,16 @@
 		overflow: hidden;
 		background: var(--paper);
 		box-shadow: var(--shadow-dark);
-		border: 1px solid rgba(245, 230, 211, 0.25);
+		border: 1px solid rgba(var(--cream-rgb), 0.25);
 		color: var(--text);
 	}
 	.bar {
 		display: flex;
 		align-items: center;
 		gap: 14px;
-		height: 38px;
+		min-height: 38px;
 		padding: 0 14px;
-		background: #ead9c4;
+		background: var(--window-bar);
 	}
 	.dots {
 		display: flex;
@@ -39,7 +39,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: #d2bba0;
+		background: var(--window-dot);
 	}
 	.dots i:first-child {
 		background: var(--vermilion);
@@ -47,11 +47,11 @@
 	.url {
 		flex: 1;
 		max-width: 260px;
-		height: 22px;
+		min-height: 22px;
 		display: grid;
 		place-items: center;
 		border-radius: 999px;
-		background: rgba(255, 250, 243, 0.8);
+		background: rgba(var(--window-bg-rgb), 0.8);
 		font-size: 0.7rem;
 		font-weight: 700;
 		color: var(--text-muted);

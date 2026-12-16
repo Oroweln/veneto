@@ -1,11 +1,13 @@
 <script lang="ts">
-	import { onscreen } from '$lib/actions/reveal';
+	import { onscreen } from '#lib/actions/reveal.js';
+	import MotionToggle from './MotionToggle.svelte';
 
 	let { items, label }: { items: string[]; label: string } = $props();
+	let paused = $state(false);
 </script>
 
 <!-- Horizontal moving text. The visible copy is decorative; the list is read once by screen readers. -->
-<div class="ticker" use:onscreen>
+<div class="ticker" class:paused use:onscreen>
 	<p class="sr-only">{label}: {items.join(', ')}</p>
 	<div class="track" aria-hidden="true">
 		{#each [0, 1] as copy (copy)}
@@ -17,20 +19,26 @@
 			</div>
 		{/each}
 	</div>
+	<!-- It moves for longer than 5 seconds, so it needs a visible pause control (WCAG 2.2.2) -->
+	<MotionToggle bind:paused class="ticker__toggle" />
 </div>
 
 <style>
 	.ticker {
+		position: relative;
 		overflow: hidden;
 		background: var(--metal-copper);
 		background-size: 200% 100%;
 		color: var(--on-accent);
-		border-block: 1px solid rgba(36, 26, 23, 0.25);
+		border-block: 1px solid rgba(var(--text-rgb), 0.25);
 	}
 	.track {
 		display: flex;
 		width: max-content;
-		animation: run 38s linear infinite;
+		/* Static under reduced motion: the scroll is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: run 38s linear infinite;
+		}
 	}
 	.run {
 		display: flex;
@@ -42,7 +50,7 @@
 		font-family: var(--font-billboard);
 		font-weight: 800;
 		font-style: italic;
-		font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+		font-size: clamp(1.3rem, 1.059rem + 1.07vw, 1.8rem);
 		letter-spacing: 0.02em;
 		text-transform: uppercase;
 		white-space: nowrap;
@@ -53,16 +61,22 @@
 	}
 	@keyframes run {
 		to {
-			transform: translateX(-50%);
+			translate: -50% 0;
 		}
 	}
 	.ticker:global(.is-offscreen) .track,
-	.ticker:hover .track {
+	.ticker:hover .track,
+	.ticker.paused .track {
 		animation-play-state: paused;
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.track {
-			animation: none;
+	.ticker :global(.ticker__toggle) {
+		position: absolute;
+		right: var(--gutter);
+		top: 50%;
+		translate: 0 -50%;
+		/* Nothing moves under reduced motion, so there's nothing to pause */
+		@media (prefers-reduced-motion: reduce) {
+			display: none;
 		}
 	}
 </style>

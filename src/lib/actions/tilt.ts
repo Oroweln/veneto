@@ -5,10 +5,9 @@ import { prefersReducedMotion } from './reveal';
  * element's own `transform`, so the resting angle stays in CSS. Mouse and pen only.
  */
 export function tilt(node: HTMLElement, strength = 7) {
-	if (prefersReducedMotion()) return;
-
 	function move(e: PointerEvent) {
-		if (e.pointerType === 'touch') return;
+		// Checked on every move, so it follows the setting if it changes while the page is open
+		if (e.pointerType === 'touch' || prefersReducedMotion()) return leave();
 		const r = node.getBoundingClientRect();
 		const x = (e.clientX - r.left) / r.width - 0.5;
 		const y = (e.clientY - r.top) / r.height - 0.5;

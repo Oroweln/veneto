@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PROVINCE_SHAPES } from '$lib/data/veneto-geo';
-	import { useI18n } from '$lib/i18n';
+	import { PROVINCE_SHAPES } from '#lib/data/veneto-geo.js';
+	import { m } from '#lib/paraglide/messages.js';
+	import { msg } from '#lib/i18n.js';
 
 	/** Veneto at the centre, routes out to international hubs (west → east). Decorative unless `onpick` is set. */
 	const DEFAULT_HUBS = ['saoPaulo', 'newYork', 'london', 'paris', 'munich', 'vienna', 'dubai', 'shanghai'];
@@ -9,6 +10,7 @@
 		hubs: keys = DEFAULT_HUBS,
 		featured,
 		featuredNote,
+		paused = false,
 		onpick
 	}: {
 		/** Hub keys (home.international.hubs.*), listed west → east. */
@@ -17,11 +19,12 @@
 		featured?: string;
 		/** Small line under the featured hub's name. */
 		featuredNote?: string;
+		/** Stops the looping route animation, e.g. from a parent's MotionToggle (WCAG 2.2.2). */
+		paused?: boolean;
 		/** Makes the hubs buttons: called with the hub key the visitor picks. */
 		onpick?: (key: string) => void;
 	} = $props();
 
-	const i18n = useI18n();
 	const uid = $props.id();
 
 	const C = { x: 300, y: 318 };
@@ -48,12 +51,12 @@
 	const region = Object.values(PROVINCE_SHAPES).map((s) => s.d);
 </script>
 
-<svg class="routes" class:interactive={onpick} viewBox="-70 20 740 390" aria-hidden={onpick ? undefined : 'true'}>
+<svg class="routes" class:interactive={onpick} class:paused viewBox="-70 20 740 390" aria-hidden={onpick ? undefined : 'true'}>
 	<defs>
 		<linearGradient id="{uid}-copper" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#ecdcbb" />
-			<stop offset="0.5" stop-color="#c4a477" />
-			<stop offset="1" stop-color="#9c7f55" />
+			<stop offset="0" style="stop-color: var(--gold-light)" />
+			<stop offset="0.5" style="stop-color: var(--gold)" />
+			<stop offset="1" style="stop-color: var(--gold-dark)" />
 		</linearGradient>
 	</defs>
 
@@ -79,7 +82,7 @@
 			role={onpick ? 'button' : undefined}
 			tabindex={onpick ? 0 : undefined}
 			aria-pressed={onpick ? h.featured : undefined}
-			aria-label={onpick ? i18n.t(`home.international.hubs.${h.key}`) : undefined}
+			aria-label={onpick ? msg(`home.international.hubs.${h.key}`) : undefined}
 			onclick={() => onpick?.(h.key)}
 			onkeydown={(e) => {
 				if (onpick && (e.key === 'Enter' || e.key === ' ')) {
@@ -97,7 +100,7 @@
 				y={h.right || h.left ? 4 : -16}
 				text-anchor={h.right ? 'start' : h.left ? 'end' : 'middle'}
 			>
-				{i18n.t(`home.international.hubs.${h.key}`)}
+				{msg(`home.international.hubs.${h.key}`)}
 			</text>
 			{#if h.featured && featuredNote}
 				<text
@@ -117,7 +120,7 @@
 			<path class="region" {d} fill="url(#{uid}-copper)" />
 		{/each}
 	</g>
-	<text class="origin" x={C.x} y={C.y + 62} text-anchor="middle">{i18n.t('brand.region').toUpperCase()}</text>
+	<text class="origin" x={C.x} y={C.y + 62} text-anchor="middle">{m.brand_region().toUpperCase()}</text>
 </svg>
 
 <style>
@@ -128,7 +131,7 @@
 	}
 	.orbit {
 		fill: none;
-		stroke: rgba(245, 230, 211, 0.1);
+		stroke: rgba(var(--cream-rgb), 0.1);
 		stroke-dasharray: 2 6;
 	}
 	.route {
@@ -136,7 +139,10 @@
 		stroke: rgba(var(--glow-2-rgb), 0.45);
 		stroke-width: 1.4;
 		stroke-dasharray: 3 6;
-		animation: dash 3.6s linear infinite;
+		/* Static dashed routes under reduced motion; the marching dashes are opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: dash 3.6s linear infinite;
+		}
 	}
 	.packet {
 		fill: none;
@@ -145,7 +151,13 @@
 		stroke-linecap: round;
 		stroke-dasharray: 1 900;
 		stroke-dashoffset: 901;
-		animation: travel 4.8s var(--ease) infinite;
+		/* The travelling packets only exist as motion: hidden under reduced motion */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: travel 4.8s var(--ease) infinite;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			display: none;
+		}
 	}
 	@keyframes dash {
 		to {
@@ -167,11 +179,11 @@
 	}
 	.hub-ring {
 		fill: none;
-		stroke: rgba(245, 230, 211, 0.35);
+		stroke: rgba(var(--cream-rgb), 0.35);
 	}
 	.label {
 		font-family: var(--font-sans);
-		font-size: 12.5px;
+		font-size: 0.781rem;
 		font-weight: 800;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -184,12 +196,12 @@
 		stroke: var(--apricot);
 	}
 	.featured .label {
-		font-size: 15px;
+		font-size: 0.938rem;
 		fill: var(--apricot);
 	}
 	.note {
 		font-family: var(--font-sans);
-		font-size: 11px;
+		font-size: 0.688rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		fill: var(--cream);
@@ -201,7 +213,7 @@
 	}
 	.origin {
 		font-family: var(--font-sans);
-		font-size: 13px;
+		font-size: 0.813rem;
 		font-weight: 800;
 		letter-spacing: 0.2em;
 		fill: var(--apricot);
@@ -217,13 +229,22 @@
 	.interactive .hub-ring {
 		transform-box: fill-box;
 		transform-origin: center;
-		transition:
-			transform 0.3s var(--ease),
-			stroke 0.3s;
+		/* Under reduced motion the ring changes size and colour instantly; the grow is opt-in.
+		   transform (not scale/rotate) on purpose: while the spin runs it overrides the hover
+		   scale on unselected hubs, as before. */
+		transition: stroke 0.3s;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				transform 0.3s var(--ease),
+				stroke 0.3s;
+		}
 	}
 	.interactive .hub-g:not(.featured) .hub-ring {
 		stroke-dasharray: 3 3;
-		animation: spin 8s linear infinite;
+		/* Static dashed ring under reduced motion; the spin is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: spin 8s linear infinite;
+		}
 	}
 	.interactive .hub-g:hover .hub-ring,
 	.interactive .hub-g:focus-visible .hub-ring {
@@ -243,7 +264,10 @@
 		stroke-width: 3.2;
 		stroke-linecap: round;
 		stroke-dasharray: 1 1;
-		animation: draw 0.9s var(--ease) both;
+		/* Under reduced motion the route is simply drawn in full; the line draw is opt-in */
+		@media (prefers-reduced-motion: no-preference) {
+			animation: draw 0.9s var(--ease) both;
+		}
 	}
 	@keyframes draw {
 		from {
@@ -260,12 +284,10 @@
 	}
 
 	:global(.is-offscreen) .route,
-	:global(.is-offscreen) .packet {
+	:global(.is-offscreen) .packet,
+	.paused .route,
+	.paused .packet,
+	.routes.paused .hub-g:not(.featured) .hub-ring {
 		animation-play-state: paused;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.packet {
-			display: none;
-		}
 	}
 </style>

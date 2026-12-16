@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { onscreen } from '$lib/actions/reveal';
-	import { useI18n } from '$lib/i18n';
+	import { onscreen } from '#lib/actions/reveal.js';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
 
 	let {
 		crumbs = [],
@@ -13,19 +14,18 @@
 		stage?: Snippet;
 	} = $props();
 
-	const i18n = useI18n();
 </script>
 
 <!-- Shared page hero: dark surface, glows, copy left, stage right, champagne edge. -->
 <section class="phero on-ink" use:onscreen>
 	<div class="container">
 		{#if crumbs.length}
-			<nav class="crumbs" aria-label={i18n.t('common.breadcrumbs')}>
+			<nav class="crumbs" aria-label={m.common_breadcrumbs()}>
 				<ol>
-					<li><a href={i18n.path('/')}>{i18n.t('nav.home')}</a></li>
+					<li><a href={localizeHref('/')}>{m.nav_home()}</a></li>
 					{#each crumbs as c (c.label)}
 						<li>
-							{#if c.href}<a href={i18n.path(c.href)}>{c.label}</a>{:else}<span aria-current="page">{c.label}</span>{/if}
+							{#if c.href}<a href={localizeHref(c.href)}>{c.label}</a>{:else}<span aria-current="page">{c.label}</span>{/if}
 						</li>
 					{/each}
 				</ol>
@@ -45,7 +45,7 @@
 		overflow: hidden;
 		background: var(--hero);
 		color: var(--cream);
-		padding-top: clamp(28px, 4vw, 48px);
+		padding-top: clamp(1.75rem, 1.214rem + 2.381vw, 3rem);
 		isolation: isolate;
 	}
 	.phero::before {
@@ -56,7 +56,7 @@
 		background:
 			radial-gradient(45% 60% at 80% 35%, rgba(var(--glow-rgb), 0.3), transparent 70%),
 			radial-gradient(40% 50% at 0% 100%, rgba(var(--glow-2-rgb), 0.12), transparent 70%),
-			repeating-linear-gradient(115deg, rgba(245, 230, 211, 0.025) 0 1px, transparent 1px 44px);
+			repeating-linear-gradient(115deg, rgba(var(--cream-rgb), 0.025) 0 1px, transparent 1px 44px);
 	}
 	.crumbs ol {
 		display: flex;
@@ -83,9 +83,9 @@
 	.phero__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-		gap: clamp(40px, 8vw, 128px);
+		gap: clamp(2.5rem, 0.903rem + 7.097vw, 8rem);
 		align-items: center;
-		padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 96px);
+		padding-block: clamp(2.25rem, 1.565rem + 3.043vw, 4rem) clamp(3.5rem, 2.61rem + 3.955vw, 6rem);
 	}
 	.phero__grid.single {
 		grid-template-columns: minmax(0, 860px);
@@ -105,7 +105,7 @@
 	.phero__edge {
 		position: relative;
 	}
-	@media (max-width: 980px) {
+	@media (max-width: 61.25em) {
 		.phero__grid {
 			grid-template-columns: 1fr;
 		}

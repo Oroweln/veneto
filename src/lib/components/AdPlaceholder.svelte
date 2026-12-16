@@ -10,15 +10,15 @@
     let dim = $derived(dimensions[size]);
 </script>
 
-<div class="ad-placeholder" style="width:{dim.width}; height:{dim.height}">
+<div class="ad-placeholder" style="width:{dim.width}; min-height:{dim.height}">
    <span class="label">Advertisement</span>
    <span class="dims">{dim.label}</span>
 </div>
 
 <style>
    .ad-placeholder {
-     border: 2px dashed var(--border);
-     background: var(--sand-light);
+     border: 2px dashed var(--line);
+     background: var(--surface);
      display: flex;
      flex-direction: column;
      align-items: center;

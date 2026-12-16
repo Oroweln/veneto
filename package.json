@@ -1,36 +1,43 @@
 {
-    "name": "placeholder",
+    "name": "veneto-app",
     "private": true,
-    "version": "1.0",
+    "version": "1.0.0",
     "type": "module",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "imports": {
+        "#lib": "./src/lib",
+        "#lib/*": "./src/lib/*"
+    },
     "scripts": {
         "dev": "vite dev",
-        "build": "vite build",
+        "build": "vite build && node scripts/stash-sourcemaps.js",
         "preview": "vite preview",
         "prepare": "svelte-kit sync || echo ''",
-        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-        "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+        "skill:update": "rm -rf /tmp/mwg && git clone -q --depth 1 https://github.com/GoogleChrome/modern-web-guidance.git /tmp/mwg && rm -rf .claude/skills/modern-web-guidance && mkdir -p .claude/skills && cp -r /tmp/mwg/skills/modern-web-guidance .claude/skills/ && git -C /tmp/mwg log -1 --format='updated to %h (%cd)' && rm -rf /tmp/mwg",
+        "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy url cookie preferredLanguage baseLocale --silent",
+        "check": "npm run i18n:compile && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+        "check:watch": "npm run i18n:compile && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
         "check:i18n": "node scripts/check-i18n.js"
     },
     "devDependencies": {
-        "@sveltejs/adapter-node": "^5.5.7",
-        "@sveltejs/kit": "^2.70.3",
-        "@sveltejs/vite-plugin-svelte": "^7.3.1",
+        "@inlang/plugin-message-format": "^4.6.2",
+        "@sveltejs/adapter-node": "^6.0.6",
+        "@sveltejs/kit": "^3.4.1",
+        "@sveltejs/vite-plugin-svelte": "^7.3.2",
         "@types/nodemailer": "^8.0.2",
         "@types/qrcode": "^1.5.6",
         "sharp": "^0.35.5",
-        "svelte": "^5.57.1",
-        "svelte-check": "^4.7.6",
+        "svelte": "^5.59.2",
+        "svelte-check": "^4.7.8",
         "typescript": "^6.0.3",
-        "vite": "^8.3.2"
+        "vite": "^8.4.0"
     },
     "dependencies": {
-        "@fontsource-variable/manrope": "^5.3.0",
-        "@fontsource/barlow-condensed": "^5.3.0",
-        "@fontsource/bodoni-moda": "^5.3.0",
-        "nodemailer": "^8.0.11",
-        "qrcode": "^1.5.4",
-        "svelte-i18n": "^4.0.1"
+        "@inlang/paraglide-js": "^3.2.2",
+        "nodemailer": "^10.6.1",
+        "qrcode": "^1.5.4"
     },
     "allowScripts": {
         "es5-ext@0.10.64": true,

@@ -1,4 +1,4 @@
-import type { IconName } from '$lib/components/icons';
+import type { IconName } from '#lib/components/icons.js';
 
 /**
  * Site sections. `key` points to sections.{key} (page name + short text) and, in the
@@ -57,9 +57,9 @@ export const COMPANY: NavItem[] = [
 
 export const LEGAL: NavItem[] = [
 	{ href: '/legal', key: 'legal', live: true },
-	{ href: '/privacy', key: 'privacy' },
-	{ href: '/cookies', key: 'cookies' },
-	{ href: '/terms', key: 'terms' },
+	{ href: '/privacy', key: 'privacy', live: true },
+	{ href: '/cookies', key: 'cookies', live: true },
+	{ href: '/terms', key: 'terms', live: true },
 	{ href: '/data-protection', key: 'dataProtection' },
 	{ href: '/accessibility', key: 'accessibility' },
 	{ href: '/ai-notice', key: 'aiNotice' }
