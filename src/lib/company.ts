@@ -7,7 +7,7 @@
  */
 export const company = {
 	name: 'Zoe Milano d.o.o.',
-	street: 'Dragiše Brašovana 20',
+	street: 'Španskih boraca 22D',
 	postalCode: '11070',
 	/** Matični broj (MB), Serbian Business Registers Agency */
 	registrationNumber: '21307548',
