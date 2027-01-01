@@ -923,7 +923,7 @@
 	"matchPage_billboard_line2": "potrebbe già essere",
 	"matchPage_billboard_line3": "nel network.",
 	"contactPage_seo_title": "Contatta Veneto.app",
-	"contactPage_seo_description": "Contatta Veneto.app per profili aziendali, investimenti, finanziamenti, internazionalizzazione, eventi, partnership o servizi digitali. Email info@zoemilano.com.",
+	"contactPage_seo_description": "Contatta Veneto.app per profili aziendali, investimenti, finanziamenti, internazionalizzazione, eventi, partnership o servizi digitali. Email office@zoemilano.com.",
 	"contactPage_hero_eyebrow": "Contatti",
 	"contactPage_hero_line1": "Cominciamo",
 	"contactPage_hero_line2": "con una conversazione.",
@@ -1515,5 +1515,6 @@
 	"content_billboards_billboardsNotBanners_kicker": "Il tuo marchio",
 	"content_billboards_billboardsNotBanners_headline": "Billboard, non banner.",
 	"content_billboards_billboardsNotBanners_sub": "Schermi digitali premium su tutto Veneto.app.",
-	"content_billboards_billboardsNotBanners_cta": "Media kit"
+	"content_billboards_billboardsNotBanners_cta": "Media kit",
+	"ad_label": "Pubblicità"
 }

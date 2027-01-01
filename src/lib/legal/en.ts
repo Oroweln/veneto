@@ -145,7 +145,7 @@ export const en: LegalTexts = {
 					'This website sets one cookie:',
 					{
 						list: [
-							`${languageCookie.name}: remembers the language you chose, so your next visit opens in that language. Set by this website (first-party), essential, kept for up to ${languageCookie.days} days.`
+							`${languageCookie.name}: remembers the language you chose. Set by this website (first-party), essential, kept for up to ${languageCookie.days} days.`
 						]
 					}
 				]

@@ -119,7 +119,7 @@ This produces `build/`, which contains `index.js`:
 
 Then:
 
-- Install production dependencies (`npm install --omit=dev`) on the server, next to the build. Node `>=22.17.0`.
+- Install production dependencies (`npm install --omit=dev`) on the server, next to the build. Node `>=24`.
 - **Delete the old `build/` on the server before copying the new one**, since file names change on every build.
 - **Set `ORIGIN`** to the site's public URL (e.g. `ORIGIN=https://veneto.app`). Make `www` and any other domain redirect to that address, or every contact-form submission from them is rejected with 403.
 - Browser sourcemaps end up in `build/debug/client/` and are never served; server maps stay in `build/server/`.

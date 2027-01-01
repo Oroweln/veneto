@@ -149,7 +149,7 @@ export const it: LegalTexts = {
 					'Questo sito imposta un solo cookie:',
 					{
 						list: [
-							`${languageCookie.name}: ricorda la lingua che hai scelto, così la visita successiva si apre in quella lingua. Impostato da questo sito (cookie di prima parte), tecnico, conservato fino a ${languageCookie.days} giorni.`
+							`${languageCookie.name}: ricorda la lingua che hai scelto. Impostato da questo sito (cookie di prima parte), tecnico, conservato fino a ${languageCookie.days} giorni.`
 						]
 					}
 				]

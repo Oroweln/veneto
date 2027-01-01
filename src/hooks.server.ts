@@ -51,4 +51,27 @@ const handleSecurityHeaders: Handle = async function handle({ event, resolve }) 
 	return response;
 };
 
-export const handle: Handle = sequence(handleOldEnglishUrls, handleParaglide, handleSecurityHeaders);
+// Only reached by URLs that match no page or endpoint: for one that does (/privacy/), SvelteKit
+// sends its own 308 before any hook runs. For the others, Paraglide (trailingSlash: 'never',
+// vite.config.ts) would answer /about/ with a temporary 307, so this sends a permanent 308
+// before Paraglide runs. `//host/` paths are left alone (open redirect otherwise).
+// See "Trailing slash" in /home/milan/Projects/StandardWebTemplateZoe/KnowledgeBase.txt.
+const handleTrailingSlash: Handle = ({ event, resolve }) => {
+	const { pathname, search } = event.url;
+	if (pathname.length > 1 && pathname.endsWith('/') && !pathname.startsWith('//')) {
+		return new Response(null, {
+			status: 308,
+			headers: { location: pathname.replace(/\/+$/, '') + search }
+		});
+	}
+	return resolve(event);
+};
+
+// handleSecurityHeaders goes first, so it wraps the others and the redirects they return get its
+// headers too (one thrown with redirect() doesn't). handleTrailingSlash must stay before handleParaglide.
+export const handle: Handle = sequence(
+	handleSecurityHeaders,
+	handleTrailingSlash,
+	handleOldEnglishUrls,
+	handleParaglide
+);

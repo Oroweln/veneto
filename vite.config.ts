@@ -53,7 +53,8 @@ export default defineConfig({
 			// browser's language, then the base locale.
 			// Keep in sync with the "i18n:compile" script in package.json, which compiles the
 			// messages for `npm run check` (svelte-check doesn't run Vite or this plugin).
-			strategy: ['url', 'cookie', 'preferredLanguage', 'baseLocale']
+			strategy: ['url', 'cookie', 'preferredLanguage', 'baseLocale'],
+			trailingSlash: 'never'
 		})
 	]
 });

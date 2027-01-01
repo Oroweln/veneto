@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { m } from '#lib/paraglide/messages.js';
+
     const dimensions = {
       leaderboard: { width: '728px', height: '90px', label: '728 × 90' },
       rectangle:   { width: '300px', height: '250px', label: '300 × 250' },
@@ -11,7 +13,7 @@
 </script>
 
 <div class="ad-placeholder" style="width:{dim.width}; min-height:{dim.height}">
-   <span class="label">Advertisement</span>
+   <span class="label">{m.ad_label()}</span>
    <span class="dims">{dim.label}</span>
 </div>
 

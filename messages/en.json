@@ -923,7 +923,7 @@
 	"matchPage_billboard_line2": "may already be",
 	"matchPage_billboard_line3": "in the network.",
 	"contactPage_seo_title": "Contact Veneto.app",
-	"contactPage_seo_description": "Contact Veneto.app regarding business profiles, investment, funding, internationalisation, events, partnerships or digital services. Email info@zoemilano.com.",
+	"contactPage_seo_description": "Contact Veneto.app regarding business profiles, investment, funding, internationalisation, events, partnerships or digital services. Email office@zoemilano.com.",
 	"contactPage_hero_eyebrow": "Contact",
 	"contactPage_hero_line1": "Let us start",
 	"contactPage_hero_line2": "with a conversation.",
@@ -1515,5 +1515,6 @@
 	"content_billboards_billboardsNotBanners_kicker": "Your brand",
 	"content_billboards_billboardsNotBanners_headline": "Billboards, not banners.",
 	"content_billboards_billboardsNotBanners_sub": "Premium digital screens across Veneto.app.",
-	"content_billboards_billboardsNotBanners_cta": "Media kit"
+	"content_billboards_billboardsNotBanners_cta": "Media kit",
+	"ad_label": "Advertisement"
 }

@@ -1,5 +1,5 @@
 /** Contact page. Reason labels live in i18n (contactPage.reasons.{id}). */
-export const CONTACT_EMAIL = 'info@zoemilano.com';
+export const CONTACT_EMAIL = 'office@zoemilano.com';
 
 export const CONTACT_REASONS = [
 	'business',

@@ -15,6 +15,6 @@ export const company = {
 	taxId: '110155135',
 	/** YYYY-MM-DD */
 	established: '2017-07-26',
-	email: 'info@zoemilano.com',
-	privacyEmail: 'privacy@zoemilano.com'
+	email: 'office@zoemilano.com',
+	privacyEmail: 'office@zoemilano.com'
 } as const;
